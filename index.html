@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="pl">
+    <meta name="description" content="Plan lekcji utworzony za pomocą programu Plan lekcji Optivum firmy VULCAN">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">VULCAN OPTIVUM PLAN</title>
+    <link rel="icon" type="image/png" href="plan_logo.png">
+    <style>
+        :root {
+            --bg-header: #80c2ab;
+            --border-color: #bddfd0;
+            --bg-table: #bddfd0;
+            --bg-cell: #ffffff;
+            --btn-hover: #6ea995;
+            --text-color: #000000;
+            --link-color: #000080;
+            --link-visited: #5377b6;
+            --link-hover: #0000ff;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--text-color);
+            font: 11px verdana, sans-serif;
+            overflow: auto;
+            margin: 0;
+        }
+
+        .tabtytul { 
+            background-color: var(--bg-header);
+            border-bottom: 2px solid #808080;
+            width: 100%;
+        }
+
+        .tytul { 
+            background-color: var(--bg-header);
+            color: #ffffff;
+            height: 50px;
+            font: bold 20px verdana, sans-serif;
+            border-bottom: 2px solid #c0c0c0;
+            vertical-align: middle;
+        }
+
+        .logo { 
+            text-align: right;
+            border-bottom: 2px solid #c0c0c0;
+            padding-right: 20px;
+            background-color: var(--bg-header);
+        }
+
+        .tytulnapis { 
+            padding-left: 20px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .tabtytul-szczegoly { 
+            background-color: var(--bg-header);
+            border-bottom: 2px solid #808080;
+            width: 100%;
+        }
+
+        .tytul-szczegoly { 
+            background-color: var(--bg-header);
+            color: #ffffff;
+            height: 50px;
+            font: bold 24px verdana, sans-serif;
+            border-bottom: 2px solid #c0c0c0;
+            text-align: center;
+        }
+
+        .tytulnapis-szczegoly { 
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        table.tabela-szczegoly { 
+            border: 2px outset var(--border-color);
+            background-color: var(--bg-table);
+            border-collapse: collapse;
+            border-color: #c0c0c0;
+        }
+
+        table.tabela-szczegoly th, 
+        table.tabela-szczegoly td.l, 
+        table.tabela-szczegoly td.nr, 
+        table.tabela-szczegoly td.g {
+            border: 1px solid #808080;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        table.tabela-szczegoly th {
+            background-color: var(--bg-table);
+            color: #000099;
+            font-size: 13px;
+            padding: 4px;
+        }
+
+        td.g { 
+            background-color: var(--border-color);
+            color: #000099;
+            font-weight: bold;
+            vertical-align: middle;
+            text-align: center;
+            white-space: nowrap;
+            border-right: 2px solid #555555;
+            padding: 6px 8px;
+        }
+
+        td.nr { 
+            background-color: var(--bg-table);
+            color: #000099;
+            font-weight: bold;
+            text-align: center;
+            vertical-align: middle;
+            padding: 6px 4px;
+        }
+
+        td.l {
+            padding: 6px;
+            background-color: #ffffff;
+        }
+
+        a.n, a.s, a.k { 
+            color: #000099;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .p { 
+            color: var(--text-color);
+            font-weight: bold;
+        }
+
+        .op { 
+            font: 10px verdana, sans-serif;
+        }
+
+        .tabela { 
+            border: 2px outset var(--border-color);
+            background-color: var(--bg-table);
+            border-collapse: collapse;
+        }
+
+        td {
+            font-size: 11px;
+        }
+
+        a, a:link { 
+            color: #000099;
+            text-decoration: none; 
+            cursor: pointer; 
+        }
+        a:visited { color: var(--link-visited); text-decoration: none; }
+        a:hover { color: var(--link-hover); text-decoration: underline; cursor: pointer; }
+
+        .ng {
+            padding: 4px;
+            background-color: var(--bg-header);
+            color: var(--text-color);
+            border: 2px outset var(--bg-header);
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        input[type="text"], input[type="password"], input[type="number"], select {
+            width: 100%;
+            padding: 4px;
+            border: 1px solid var(--border-color);
+            box-sizing: border-box;
+            font-family: verdana, sans-serif;
+            font-size: 11px;
+            background: #fff;
+        }
+        table.editor-table select, table.editor-table input {
+            margin: 2px 0;
+            font-size: 10px;
+            padding: 2px;
+        }
+
+        button {
+            background-color: var(--bg-header);
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: verdana, sans-serif;
+            font-size: 11px;
+            color: #000;
+        }
+        button:hover { background-color: var(--btn-hover); }
+        button:disabled { background-color: #ddd; cursor: not-allowed; }
+
+        .error { color: red; font-weight: bold; margin-top: 5px; }
+        .success { color: green; font-weight: bold; margin-top: 5px; }
+        .box-center {
+            width: 450px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+        }
+        .modal-box {
+            background: var(--bg-cell, #fff);
+            color: var(--text-color, #000);
+            padding: 15px;
+            border: 2px outset var(--border-color);
+            width: 380px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @media print {
+            .tabtytul, #main-header-table, button, .print-hide { 
+                display: none !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+<table border="0" cellpadding="0" cellspacing="0" width="100%" class="tabtytul" id="main-header-table">
+    <tr>
+        <td class="tytul">
+            <img src="images/pusty.gif" height="50" width="1"><span class="tytulnapis" id="header-title-text">VULCAN OPTIVUM PLAN</span>
+        </td>
+        <td class="logo" id="main-logo-td">
+            <button onclick="zmienWidok('public')">Strona Główna</button>
+            <button onclick="sprawdzLogowanieAdmina()">Panel Admina</button>
+        </td>
+    </tr>
+</table>
+
+<div id="app"></div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, updateDoc, getDocs, doc, deleteDoc, query, where, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA5RzcexWyf6OOZEOAaho3OOJuCo0gYVLE",
+  authDomain: "plan-lekcji-67743.firebaseapp.com",
+  projectId: "plan-lekcji-67743",
+  storageBucket: "plan-lekcji-67743.firebasestorage.app",
+  messagingSenderId: "574217515245",
+  appId: "1:574217515245:web:bbda89c06009cac9d05ce4"
+};
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let czyZalogowany = false;
+    let cacheNauczycieli = {};
+
+    window.wyloguj = async function() {
+        czyZalogowany = false;
+        await zastosujKonfiguracje();
+        renderPublicView();
+    };
+
+    let edytowanyPlanId = null;
+
+    let globalConfig = {
+        naglowek: "VULCAN OPTIVUM PLAN",
+        theme: "morski",
+        formatNauczyciela: "pelny",
+        formatNauczycielaSpis: "pelny",
+        formatSali: "pelny",
+        trybWyswietlaniaSpisu: "kafelkowy",
+        pokazPrzyciskAdmina: true
+    };
+
+    const domyslneDzwonki = {
+        "1": { od: "8:00", do: "8:45" },
+        "2": { od: "8:55", do: "9:40" },
+        "3": { od: "9:50", do: "10:35" },
+        "4": { od: "10:55", do: "11:40" },
+        "5": { od: "11:50", do: "12:35" },
+        "6": { od: "12:45", do: "13:30" },
+        "7": { od: "13:40", do: "14:25" }
+    };
+
+    async function pobierzDzwonki() {
+        try {
+            const docSnap = await getDoc(doc(db, "ustawienia", "dzwonki"));
+            if (docSnap.exists() && docSnap.data().godziny) {
+                return docSnap.data().godziny;
+            }
+        } catch(e) {
+            console.error("Błąd pobierania dzwonków: ", e);
+        }
+        return domyslneDzwonki;
+    }
+
+    const motywy = {
+        morski: { header: "#80c2ab", border: "#bddfd0", table: "#bddfd0", hover: "#6ea995", text: "#000", link: "#000080", visited: "#5377b6", linkHover: "#0000ff", cell: "#ffffff" },
+        niebieski: { header: "#2b5876", border: "#608bb5", table: "#d2e4f7", hover: "#1f4056", text: "#000", link: "#000080", visited: "#457b9d", linkHover: "#0056b3", cell: "#ffffff" },
+        ciemny: { header: "#212529", border: "#495057", table: "#343a40", hover: "#1a1e21", text: "#f8f9fa", link: "#000080", visited: "#8cb4ff", linkHover: "#79c0ff", cell: "#2b3035" },
+        czerwony: { header: "#a71d2a", border: "#d9838a", table: "#f8d7da", hover: "#80121d", text: "#000", link: "#000080", visited: "#b54954", linkHover: "#a71d2a", cell: "#ffffff" },
+        fioletowy: { header: "#563d7c", border: "#9b7ed9", table: "#e8def8", hover: "#422f5f", text: "#000", link: "#000080", visited: "#795ab3", linkHover: "#563d7c", cell: "#ffffff" },
+        zielony: { header: "#1e7e34", border: "#6cb2eb", table: "#d4edda", hover: "#155724", text: "#000", link: "#000080", visited: "#28a745", linkHover: "#1e7e34", cell: "#ffffff" },
+        sloneczny: { header: "#d39e00", border: "#ffeeba", table: "#fff3cd", hover: "#aa7e00", text: "#000", link: "#000080", visited: "#b08500", linkHover: "#d39e00", cell: "#ffffff" },
+        szary: { header: "#495057", border: "#adb5bd", table: "#e9ecef", hover: "#343a40", text: "#000", link: "#000080", linkHover: "#495057", visited: "#6c757d", cell: "#ffffff" },
+        rozowy: { header: "#c9184a", border: "#ffb3c1", table: "#ffccd5", hover: "#a2133b", text: "#000", link: "#000080", visited: "#c9184a", linkHover: "#a2133b", cell: "#ffffff" },
+        turkusowy: { header: "#0077b6", border: "#90e0ef", table: "#caf0f8", hover: "#005f92", text: "#000", link: "#000080", visited: "#0077b6", linkHover: "#005f92", cell: "#ffffff" },
+        pomaranczowy: { header: "#e67e22", border: "#f39c12", table: "#fdebd0", hover: "#d35400", text: "#000", link: "#000080", visited: "#8e44ad", linkHover: "#c0392b", cell: "#ffffff" },
+        mietowy: { header: "#1abc9c", border: "#a3e4d7", table: "#e8f8f5", hover: "#16a085", text: "#000", link: "#000080", visited: "#2980b9", linkHover: "#2c3e50", cell: "#ffffff" },
+        kawowy: { header: "#5c4033", border: "#8b5a2b", table: "#f5deb3", hover: "#3e2723", text: "#000", link: "#000080", visited: "#8b4513", linkHover: "#d2691e", cell: "#ffffff" },
+        malinowy: { header: "#d81b60", border: "#f48fb1", table: "#fce4ec", hover: "#ad1457", text: "#000", link: "#000080", visited: "#6a1b9a", linkHover: "#880e4f", cell: "#ffffff" },
+        zloty: { header: "#b8860b", border: "#f0e68c", table: "#fff8dc", hover: "#daa520", text: "#000", link: "#000080", visited: "#8b4513", linkHover: "#d2691e", cell: "#ffffff" },
+        szafirowy: { header: "#1a237e", border: "#7986cb", table: "#e8eaf6", hover: "#0d47a1", text: "#000", link: "#000080", visited: "#3f51b5", linkHover: "#1a237e", cell: "#ffffff" },
+        bordo_luksus: { header: "#4a1525", border: "#d7b4bc", table: "#f9f2f4", hover: "#2d0c15", text: "#000", link: "#000080", visited: "#6b2737", linkHover: "#4a1525", cell: "#ffffff" },
+        szmaragdowy: { header: "#004d40", border: "#80cbc4", table: "#e0f2f1", hover: "#00332c", text: "#000", link: "#000080", visited: "#00796b", linkHover: "#004d40", cell: "#ffffff" },
+        antracyt: { header: "#263238", border: "#90a4ae", table: "#eceff1", hover: "#102027", text: "#fff", link: "#80cbc4", visited: "#b0bec5", linkHover: "#ffffff", cell: "#37474f" },
+        kremowy_elegancki: { header: "#6d4c41", border: "#d7ccc8", table: "#efebe9", hover: "#4e342e", text: "#000", link: "#000080", visited: "#8d6e63", linkHover: "#6d4c41", cell: "#ffffff" },
+        lawendowy: { header: "#512da8", border: "#b39ddb", table: "#ede7f6", hover: "#311b92", text: "#000", link: "#000080", visited: "#673ab7", linkHover: "#512da8", cell: "#ffffff" },
+        neon_cyber: { header: "#ff007f", border: "#7928ca", table: "#1a1a2e", hover: "#d9006c", text: "#fff", link: "#00ffff", visited: "#ff00ff", linkHover: "#fff", cell: "#16213e" },
+        pastelowy_blekit: { header: "#74b9ff", border: "#81ecec", table: "#dfe6e9", hover: "#0984e3", text: "#2d3436", link: "#0984e3", visited: "#6c5ce7", linkHover: "#2d3436", cell: "#ffffff" },
+        lesna_mgla: { header: "#2d3436", border: "#636e72", table: "#b2bec3", hover: "#1e272c", text: "#fff", link: "#55efc4", visited: "#81ecec", linkHover: "#fff", cell: "#2f3640" },
+        wrzosowy: { header: "#a29bfe", border: "#6c5ce7", table: "#dfe6e9", hover: "#6c5ce7", text: "#2d3436", link: "#6c5ce7", visited: "#a29bfe", linkHover: "#2d3436", cell: "#ffffff" },
+        koralkowy: { header: "#ff7675", border: "#fab1a0", table: "#ffeaa7", hover: "#d63031", text: "#2d3436", link: "#d63031", visited: "#e17055", linkHover: "#2d3436", cell: "#ffffff" },
+        miedziany: { header: "#d35400", border: "#e67e22", table: "#f5b041", hover: "#ba4a00", text: "#fff", link: "#f9e79f", visited: "#f39c12", linkHover: "#fff", cell: "#6e2c00" },
+        oliwkowy: { header: "#556b2f", border: "#6b8e23", table: "#f4f6f0", hover: "#3f4c1f", text: "#000", link: "#000080", visited: "#556b2f", linkHover: "#000", cell: "#ffffff" },
+        rubinowy: { header: "#900C3F", border: "#C70039", table: "#FADBD8", hover: "#581845", text: "#000", link: "#000080", visited: "#900C3F", linkHover: "#581845", cell: "#ffffff" },
+        morski_gleboki: { header: "#004080", border: "#3399ff", table: "#cce6ff", hover: "#00264d", text: "#000", link: "#000080", visited: "#004080", linkHover: "#00264d", cell: "#ffffff" },
+        liliowy: { header: "#c39bd3", border: "#d7bde2", table: "#f4ecf7", hover: "#a569bd", text: "#000", link: "#000080", visited: "#884ea0", linkHover: "#a569bd", cell: "#ffffff" }
+    };
+
+    async function pobierzKonfiguracje() {
+        try {
+            const docSnap = await getDoc(doc(db, "ustawienia", "konfiguracja"));
+            if (docSnap.exists()) {
+                globalConfig = { ...globalConfig, ...docSnap.data() };
+                return globalConfig;
+            }
+        } catch (e) {
+            console.error("Błąd konfiguracji: ", e);
+        }
+        return globalConfig;
+    }
+
+    async function odswiezCacheNauczycieli() {
+        try {
+            const querySnapshot = await getDocs(collection(db, "nauczyciele"));
+            cacheNauczycieli = {};
+            querySnapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                cacheNauczycieli[docSnap.id] = { id: docSnap.id, ...data };
+                if (data.nazwa) cacheNauczycieli[data.nazwa] = { id: docSnap.id, ...data };
+                if (data.imie && data.nazwisko) {
+                    cacheNauczycieli[`${data.imie} ${data.nazwisko}`] = { id: docSnap.id, ...data };
+                    cacheNauczycieli[`${data.nazwisko} ${data.imie}`] = { id: docSnap.id, ...data };
+                }
+            });
+        } catch(e) {
+            console.error("Błąd ładowania cache nauczycieli:", e);
+        }
+    }
+
+    function formatNauczyciel(nazwa, kontekst = 'plan') {
+        if (!nazwa) return '';
+        const t = cacheNauczycieli[nazwa] || cacheNauczycieli[nazwa.trim()];
+        
+        let fmt = globalConfig.formatNauczyciela || 'pelny';
+        if (kontekst === 'spis') {
+            fmt = globalConfig.formatNauczycielaSpis || globalConfig.formatNauczyciela || 'pelny';
+        } else if (kontekst === 'naglowek') {
+            if (t && t.formatNaglowek && t.formatNaglowek !== 'globalny' && t.formatNaglowek !== '') {
+                fmt = t.formatNaglowek;
+            } else {
+                fmt = globalConfig.formatNauczyciela || 'pelny';
+            }
+        } else if (kontekst === 'plan') {
+            if (t && t.formatPlan && t.formatPlan !== 'globalny' && t.formatPlan !== '' && t.formatPlan !== 'pelny') {
+                fmt = t.formatPlan;
+            } else {
+                fmt = globalConfig.formatNauczyciela || 'pelny';
+            }
+        }
+        
+        let imie = t ? t.imie : '';
+        let nazwisko = t ? t.nazwisko : '';
+        let inicjaly = t ? t.inicjaly : '';
+
+        if (!imie || !nazwisko) {
+            const parts = nazwa.trim().split(' ');
+            if (parts.length >= 2) {
+                imie = parts[0];
+                nazwisko = parts.slice(1).join(' ');
+            } else {
+                nazwisko = nazwa;
+            }
+        }
+
+        if (!inicjaly && imie && nazwisko) {
+            inicjaly = imie.charAt(0).toUpperCase() + nazwisko.charAt(0).toUpperCase();
+        }
+
+        switch (fmt) {
+            case 'imie_nazwisko_skrot':
+                return imie && nazwisko ? `${imie.charAt(0)}. ${nazwisko} (${inicjaly})` : nazwa;
+            case 'nazwisko_imie':
+                return imie && nazwisko ? `${nazwisko} ${imie} (${inicjaly})` : nazwa;
+            case 'inicjaly':
+                return inicjaly || nazwa;
+            case 'tylko_inicjaly':
+                return imie && nazwisko ? `${imie.charAt(0)}. ${nazwisko}` : nazwa;
+            case 'nazwisko':
+                return nazwisko || nazwa;
+            case 'pelny':
+            default:
+                return imie && nazwisko ? `${imie} ${nazwisko}` : nazwa;
+        }
+    }
+
+    function formatSala(nazwa) {
+        if (!nazwa) return '';
+        const fmt = globalConfig.formatSali || 'pelny';
+        if (fmt === 'skrot') {
+            return nazwa.replace(/^sala\s+/i, '');
+        }
+        return nazwa;
+    }
+
+    window.zmienMotyw = async function(nazwaMotywu) {
+        const m = motywy[nazwaMotywu] || motywy.morski;
+        document.documentElement.style.setProperty('--bg-header', m.header);
+        document.documentElement.style.setProperty('--border-color', m.border);
+        document.documentElement.style.setProperty('--bg-table', m.table);
+        document.documentElement.style.setProperty('--bg-cell', m.cell || '#ffffff');
+        document.documentElement.style.setProperty('--btn-hover', m.hover);
+        document.documentElement.style.setProperty('--text-color', m.text);
+        document.documentElement.style.setProperty('--link-color', m.link);
+        document.documentElement.style.setProperty('--link-visited', m.visited);
+        document.documentElement.style.setProperty('--link-hover', m.linkHover);
+
+        try {
+            const configRef = doc(db, "ustawienia", "konfiguracja");
+            await setDoc(configRef, { theme: nazwaMotywu }, { merge: true });
+        } catch(e) {
+            console.error("Nie udało się zapisać motywu w bazie:", e);
+        }
+    }
+
+    async function zastosujKonfiguracje() {
+        const config = await pobierzKonfiguracje();
+        await odswiezCacheNauczycieli();
+        const naglowekText = config.naglowek || "VULCAN OPTIVUM PLAN";
+        const titleEl = document.getElementById('header-title-text');
+        const pageTitleEl = document.getElementById('page-title');
+        if (titleEl) titleEl.innerText = naglowekText;
+        if (pageTitleEl) pageTitleEl.innerText = naglowekText;
+
+        const logoTd = document.getElementById('main-logo-td');
+        if (logoTd) {
+            const pokazPrzycisk = config.pokazPrzyciskAdmina !== false;
+            logoTd.innerHTML = `
+                <button onclick="zmienWidok('public')">Strona Główna</button>
+                ${pokazPrzycisk ? `<button onclick="sprawdzLogowanieAdmina()">Panel Admina</button>` : ''}
+            `;
+        }
+
+        if (config.theme) {
+            const m = motywy[config.theme] || motywy.morski;
+            document.documentElement.style.setProperty('--bg-header', m.header);
+            document.documentElement.style.setProperty('--border-color', m.border);
+            document.documentElement.style.setProperty('--bg-table', m.table);
+            document.documentElement.style.setProperty('--bg-cell', m.cell || '#ffffff');
+            document.documentElement.style.setProperty('--btn-hover', m.hover);
+            document.documentElement.style.setProperty('--text-color', m.text);
+            document.documentElement.style.setProperty('--link-color', m.link);
+            document.documentElement.style.setProperty('--link-visited', m.visited);
+            document.documentElement.style.setProperty('--link-hover', m.linkHover);
+        }
+        return config;
+    }
+
+    window.zmienWidok = async function(typ) {
+        await zastosujKonfiguracje();
+        if (typ === 'public') renderPublicView();
+    }
+
+    window.sprawdzLogowanieAdmina = async function() {
+        await zastosujKonfiguracje();
+        czyZalogowany ? renderAdminPanel() : renderLoginView();
+    }
+
+    async function pobierzKolekcje(nazwa) {
+        try {
+            const querySnapshot = await getDocs(collection(db, nazwa));
+            let lista = [];
+            querySnapshot.forEach((docSnap) => { lista.push({ id: docSnap.id, ...docSnap.data() }); });
+            return lista;
+        } catch (e) {
+            console.error(`Błąd pobierania ${nazwa}: `, e);
+            return [];
+        }
+    }
+
+    function chunkArray(arr, size) {
+        let results = [];
+        for (let i = 0; i < arr.length; i += size) {
+            results.push(arr.slice(i, i + size));
+        }
+        return results;
+    }
+
+    function renderujKomorkeLekcji(lekcjeLubLekcja, kontekst = 'oddzial', extraInfo = '') {
+        if (!lekcjeLubLekcja) return "&nbsp;";
+        const arr = Array.isArray(lekcjeLubLekcja) ? lekcjeLubLekcja : [lekcjeLubLekcja];
+        if (arr.length === 0) return "&nbsp;";
+
+        return arr.map(l => {
+            if (!l || (!l.przedmiot && !l.nauczyciel && !l.sala)) return null;
+            
+            const przedmiotTxt = l.grupa ? `${l.przedmiot}-${l.grupa}` : (l.przedmiot || '');
+            const nFmt = formatNauczyciel(l.nauczyciel, 'plan');
+            const sFmt = formatSala(l.sala);
+
+            const nauczycielLink = l.nauczyciel ? `<a class="n" onclick="pokazPlanNauczyciela('${l.nauczyciel}')">${nFmt}</a>` : '';
+            const salaLink = l.sala ? `<a class="s" onclick="pokazPlanSal('${l.sala}')">${sFmt}</a>` : '';
+            
+            let opis = '';
+            if (kontekst === 'oddzial') {
+                opis = `<span class="op">${nauczycielLink} | ${salaLink}</span>`;
+            } else if (kontekst === 'nauczyciel') {
+                opis = `<span class="op">[${extraInfo}] s. ${salaLink}</span>`;
+            } else if (kontekst === 'sala') {
+                opis = `<span class="op">[${extraInfo}] ${nauczycielLink}</span>`;
+            }
+
+            return `<div style="${arr.length > 1 ? 'margin-bottom:2px;' : ''}"><span class="p">${przedmiotTxt}</span><br>${opis}</div>`;
+        }).filter(Boolean).join('<div style="border-top: 1px dotted #999; margin: 2px 0;"></div>') || "&nbsp;";
+    }
+
+    async function renderPublicView() {
+        try {
+            const config = await zastosujKonfiguracje();
+            const appDiv = document.getElementById('app');
+            if (!appDiv) return;
+            appDiv.innerHTML = "<p style='text-align:center; margin-top:20px;'>Pobieranie danych z bazy Firebase...</p>";
+            
+            const oddzialy = await pobierzKolekcje("oddzialy");
+            const nauczyciele = await pobierzKolekcje("nauczyciele");
+            const sale = await pobierzKolekcje("sale");
+
+            const trybSpisu = config.trybWyswietlaniaSpisu || 'kafelkowy';
+
+            let zawartoscSpisuHTML = "";
+
+            if (trybSpisu === 'tabelka') {
+                let maxLen = Math.max(oddzialy.length, nauczyciele.length, sale.length);
+                let wierszeTabeli = "";
+                for (let i = 0; i < maxLen; i++) {
+                    let o = oddzialy[i];
+                    let n = nauczyciele[i];
+                    let s = sale[i];
+
+                    wierszeTabeli += `<tr>
+                        <td style="width: 33.3%; padding: 4px; background:#fff; text-align: left;">${o ? `<a class="k" onclick="pokazPlanOddzialu('${o.id}')">${o.nazwa}</a>` : '&nbsp;'}</td>
+                        <td style="width: 33.3%; padding: 4px; background:#fff; text-align: left;">${n ? `<a class="n" onclick="pokazPlanNauczyciela('${n.nazwa}')">${formatNauczyciel(n.nazwa, 'spis')}</a>` : '&nbsp;'}</td>
+                        <td style="width: 33.3%; padding: 4px; background:#fff; text-align: left;">${s ? `<a class="s" onclick="pokazPlanSal('${s.nazwa}')">${formatSala(s.nazwa)}</a>` : '&nbsp;'}</td>
+                    </tr>`;
+                }
+
+                zawartoscSpisuHTML = `
+                    <table border="0" cellpadding="2" cellspacing="0" style="width: 850px; max-width: 100%;">
+                        <tr>
+                            <td colspan="3">
+                                <table border="1" cellpadding="4" cellspacing="0" class="tabela" style="width: 100%; border-collapse: collapse;">
+                                    <tr style="background: var(--bg-header); color: var(--text-color);">
+                                        <th style="text-align: left;">Oddziały (Klasy)</th>
+                                        <th style="text-align: left;">Nauczyciele</th>
+                                        <th style="text-align: left;">Sale</th>
+                                    </tr>
+                                    ${wierszeTabeli || '<tr><td colspan="3" style="text-align:left;">Brak danych w bazie</td></tr>'}
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                `;
+            } else {
+                let oddzialyChunks = chunkArray(oddzialy, 8);
+                let oddzialyHTML = oddzialyChunks.length === 0 ? "<tr><td style='text-align:left;'>Brak oddziałów w bazie</td></tr>" : 
+                    oddzialyChunks.map(row => "<tr>" + row.map(o => `<td style="text-align:left; width: ${100/8}%; padding: 2px 4px;"><a class="k" onclick="pokazPlanOddzialu('${o.id}')">${o.nazwa}</a></td>`).join('') + "</tr>").join('');
+
+                let nauczycieleChunks = chunkArray(nauczyciele, 3);
+                let nauczycieleHTML = nauczycieleChunks.length === 0 ? "<tr><td style='text-align:left;'>Brak nauczycieli w bazie</td></tr>" : 
+                    nauczycieleChunks.map(row => "<tr>" + row.map(n => `<td style="text-align:left; width: ${100/3}%; padding: 2px 4px;"><a class="n" onclick="pokazPlanNauczyciela('${n.nazwa}')">${formatNauczyciel(n.nazwa, 'spis')}</a></td>`).join('') + "</tr>").join('');
+
+                let saleChunks = chunkArray(sale, 3);
+                let saleHTML = saleChunks.length === 0 ? "<tr><td style='text-align:left;'>Brak sal w bazie</td></tr>" : 
+                    saleChunks.map(row => "<tr>" + row.map(s => `<td style="text-align:left; width: ${100/3}%; padding: 2px 4px;"><a class="s" onclick="pokazPlanSal('${s.nazwa}')">${formatSala(s.nazwa)}</a></td>`).join('') + "</tr>").join('');
+
+                zawartoscSpisuHTML = `
+                    <table border="0" cellpadding="2" cellspacing="0" style="width: 750px; max-width: 100%;">
+                        <tr>
+                            <td valign="top" style="width: 130px;"><div class="ng" style="text-align: left;">Oddziały</div></td>
+                            <td valign="top">
+                                <table border="0" cellpadding="2" cellspacing="0" class="tabela" style="width: 100%; table-layout: fixed;">
+                                    ${oddzialyHTML}
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td valign="top"><div class="ng" style="text-align: left;">Nauczyciele</div></td>
+                            <td valign="top">
+                                <table border="0" cellpadding="2" cellspacing="0" class="tabela" style="width: 100%; table-layout: fixed;">
+                                    ${nauczycieleHTML}
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td valign="top"><div class="ng" style="text-align: left;">Sale</div></td>
+                            <td valign="top">
+                                <table border="0" cellpadding="2" cellspacing="0" class="tabela" style="width: 100%; table-layout: fixed;">
+                                    ${saleHTML}
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                `;
+            }
+
+            appDiv.innerHTML = `
+                <div style="display: flex; justify-content: flex-start; margin-top: 15px; margin-left: 20px; text-align: left;">
+                    ${zawartoscSpisuHTML}
+                </div>
+            `;
+            await zastosujKonfiguracje();
+        } catch (err) {
+            console.error("Błąd renderowania widoku publicznego:", err);
+            const appDiv = document.getElementById('app');
+            if (appDiv) {
+                appDiv.innerHTML = `<div style="text-align:center; color:red; margin-top:20px;">Wystąpił błąd podczas ładowania planu.<br><button onclick="renderPublicView()" style="margin-top:10px;">Odśwież widok</button></div>`;
+            }
+        }
+    }
+
+    window.zmienTrybSpisu = async function(tryb) {
+        try {
+            await setDoc(doc(db, "ustawienia", "konfiguracja"), { trybWyswietlaniaSpisu: tryb }, { merge: true });
+            globalConfig.trybWyswietlaniaSpisu = tryb;
+            renderPublicView();
+        } catch(e) {
+            console.error("Błąd zapisu trybu spisu:", e);
+        }
+    };
+
+    window.pokazPlanOddzialu = async function(oddzialId) {
+        const oddzialy = await pobierzKolekcje("oddzialy");
+        const oddzial = oddzialy.find(o => o.id === oddzialId);
+        if (!oddzial) return;
+
+        const plany = await pobierzKolekcje("plany_lekcji");
+        const plan = plany.find(p => p.oddzialId === oddzialId);
+
+        const dni = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek"];
+        let wiersze = "";
+        
+        if (plan && plan.godziny) {
+            const numeryGodzin = Object.keys(plan.godziny).sort((a,b) => Number(a)-Number(b));
+            numeryGodzin.forEach(i => {
+                const h = plan.godziny[i];
+                wiersze += `<tr>
+                    <td class="nr">${i}</td>
+                    <td class="g">${h.od} - ${h.do}</td>`;
+                dni.forEach(dzien => {
+                    let cellText = "&nbsp;";
+                    if (plan.siatka && plan.siatka[dzien] && plan.siatka[dzien][i]) {
+                        cellText = renderujKomorkeLekcji(plan.siatka[dzien][i], 'oddzial');
+                    }
+                    wiersze += `<td class="l">${cellText}</td>`;
+                });
+                wiersze += `</tr>`;
+            });
+        } else {
+            wiersze = `<tr><td colspan="7" class="l">Brak zdefiniowanych godzin lub planu dla tego oddziału</td></tr>`;
+        }
+
+        const dataObowiazywaniaTxt = plan && plan.dataObowiazywania ? plan.dataObowiazywania : '10.09.2026r.';
+        const dataWygenerowaniaTxt = plan && plan.dataWygenerowania ? plan.dataWygenerowania : '10.09.2026';
+
+        document.getElementById('app').innerHTML = `
+            <table border="0" cellpadding="0" cellspacing="0" width="100%" class="tabtytul-szczegoly">
+                <tr>
+                    <td class="tytul-szczegoly">
+                        <img src="images/pusty.gif" height="50" width="1">
+                        <span class="tytulnapis-szczegoly">${oddzial.nazwa}</span>
+                    </td>
+                </tr>
+            </table>
+            <div align="center" style="margin-top: 15px;">
+                <table border="0" cellpadding="10" cellspacing="0" style="width: auto;">
+                    <tr><td>
+                        <table border="1" cellspacing="0" cellpadding="4" class="tabela-szczegoly">
+                            <tr>
+                                <th>Nr</th>
+                                <th>Godz</th>
+                                ${dni.map(d => `<th>${d}</th>`).join('')}
+                            </tr>
+                            ${wiersze}
+                            <tr>
+                                <td colspan="7" style="padding: 10px 4px; border: none; background: transparent;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                        <tr>
+                                            <td style="text-align: left; vertical-align: top; border: none; background: transparent; font-weight: bold;">
+                                                Obowiązuje od: ${dataObowiazywaniaTxt}
+                                            </td>
+                                            <td style="text-align: right; vertical-align: middle; border: none; background: transparent; white-space: normal; word-break: break-word;">
+                                                <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px;">
+                                                    <span style="white-space: normal; text-align: right; max-width: 350px;">
+                                                        wygenerowano ${dataWygenerowaniaTxt} za pomocą programu Plan lekcji Optivum firmy VULCAN
+                                                    </span>
+                                                    <img src="plan_logo.gif" alt="VULCAN Logo" style="height: 35px; width: auto; vertical-align: middle;">
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td></tr>
+                    <tr>
+                        <td align="left" class="print-hide">
+                            <button onclick="window.location.href='index.html'">&laquo; Powrót do spisu</button>
+                            <a href="javascript:window.print()" style="margin-left: 15px;">Drukuj plan</a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        `;
+        await zastosujKonfiguracje();
+    }
+
+window.pokazPlanNauczyciela = async function(nazwaNauczyciela) {
+        const plany = await pobierzKolekcje("plany_lekcji");
+        const oddzialy = await pobierzKolekcje("oddzialy");
+        
+        const dni = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek"];
+        let siatkaNauczyciela = {};
+        let godzinyZbiorczo = {};
+        let powiazanePlany = [];
+
+        plany.forEach(p => {
+            const oddz = oddzialy.find(o => o.id === p.oddzialId);
+            const oddzialNazwa = oddz ? oddz.nazwa : "Nieznana klasa";
+            const oddzialId = p.oddzialId;
+            
+            let zawieraNauczyciela = false;
+            if (p.godziny) {
+                Object.keys(p.godziny).forEach(nr => { godzinyZbiorczo[nr] = p.godziny[nr]; });
+            }
+
+            dni.forEach(dzien => {
+                if (p.siatka && p.siatka[dzien]) {
+                    Object.keys(p.siatka[dzien]).forEach(i => {
+                        const lekcje = p.siatka[dzien][i];
+                        const arr = Array.isArray(lekcje) ? lekcje : [lekcje];
+                        arr.forEach(lekcja => {
+                            if (lekcja && lekcja.nauczyciel === nazwaNauczyciela) {
+                                zawieraNauczyciela = true;
+                                if (!siatkaNauczyciela[dzien]) siatkaNauczyciela[dzien] = {};
+                                const klasaLink = `<a class="k" onclick="pokazPlanOddzialu('${oddzialId}')">${oddzialNazwa}</a>`;
+                                if (!siatkaNauczyciela[dzien][i]) siatkaNauczyciela[dzien][i] = [];
+                                siatkaNauczyciela[dzien][i].push({
+                                    grupa: lekcja.grupa,
+                                    przedmiot: lekcja.przedmiot,
+                                    sala: lekcja.sala,
+                                    kontekstInfo: klasaLink
+                                });
+                            }
+                        });
+                    });
+                }
+            });
+
+            if (zawieraNauczyciela) {
+                powiazanePlany.push(p);
+            }
+        });
+
+        let wiersze = "";
+        const numeryGodzin = Object.keys(godzinyZbiorczo).sort((a,b) => Number(a)-Number(b));
+        
+        if (numeryGodzin.length > 0) {
+            numeryGodzin.forEach(i => {
+                const h = godzinyZbiorczo[i];
+                wiersze += `<tr>
+                    <td class="nr">${i}</td>
+                    <td class="g">${h.od} - ${h.do}</td>`;
+                dni.forEach(dzien => {
+                    let cellText = "&nbsp;";
+                    if (siatkaNauczyciela[dzien] && siatkaNauczyciela[dzien][i]) {
+                        cellText = renderujKomorkeLekcji(siatkaNauczyciela[dzien][i].map(l => ({
+                            grupa: l.grupa,
+                            przedmiot: l.przedmiot,
+                            nauczyciel: null,
+                            sala: l.sala
+                        })), 'nauczyciel', siatkaNauczyciela[dzien][i].map(l => l.kontekstInfo).join(', '));
+                    }
+                    wiersze += `<td class="l">${cellText}</td>`;
+                });
+                wiersze += `</tr>`;
+            });
+        } else {
+            wiersze = `<tr><td colspan="7" class="l">Brak wpisów dla nauczyciela</td></tr>`;
+        }
+
+        let dataObowiazywaniaTxt = '';
+        let dataWygenerowaniaTxt = '';
+
+        if (powiazanePlany.length > 0) {
+            const obowiazujace = powiazanePlany.map(p => p.dataObowiazywania).filter(Boolean);
+            if (obowiazujace.length > 0) {
+                dataObowiazywaniaTxt = obowiazujace[0];
+            }
+            const wygenerowane = powiazanePlany.map(p => p.dataWygenerowania).filter(Boolean);
+            if (wygenerowane.length > 0) {
+                dataWygenerowaniaTxt = wygenerowane[wygenerowane.length - 1];
+            } else {
+                const now = new Date();
+                dataWygenerowaniaTxt = `${now.getDate()}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()}`;
+            }
+        }
+
+        document.getElementById('app').innerHTML = `
+            <table border="0" cellpadding="0" cellspacing="0" width="100%" class="tabtytul-szczegoly">
+                <tr>
+                    <td class="tytul-szczegoly">
+                        <img src="images/pusty.gif" height="50" width="1">
+                        <span class="tytulnapis-szczegoly">${formatNauczyciel(nazwaNauczyciela, 'naglowek')}</span>
+                    </td>
+                </tr>
+            </table>
+            <div align="center" style="margin-top: 15px;">
+                <table border="0" cellpadding="10" cellspacing="0">
+                    <tr><td>
+                        <table border="1" cellspacing="0" cellpadding="4" class="tabela-szczegoly">
+                            <tr>
+                                <th>Nr</th>
+                                <th>Godz</th>
+                                ${dni.map(d => `<th>${d}</th>`).join('')}
+                            </tr>
+                            ${wiersze}
+                            <tr>
+                                <td colspan="7" style="padding: 10px 4px; border: none; background: transparent;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                        <tr>
+                                            <td style="text-align: left; vertical-align: top; border: none; background: transparent; font-weight: bold;">
+                                                Obowiązuje od: ${dataObowiazywaniaTxt}
+                                            </td>
+                                            <td style="text-align: right; vertical-align: middle; border: none; background: transparent; white-space: normal; word-break: break-word;">
+                                                ${dataWygenerowaniaTxt ? `
+                                                <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px;">
+                                                    <span style="white-space: normal; text-align: right; max-width: 350px;">
+                                                        wygenerowano ${dataWygenerowaniaTxt} za pomocą programu Plan lekcji Optivum firmy VULCAN
+                                                    </span>
+                                                    <img src="plan_logo.gif" alt="VULCAN Logo" style="height: 35px; width: auto; vertical-align: middle;">
+                                                </div>` : ''}
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td></tr>
+                    <tr>
+                        <td align="left" class="print-hide">
+                            <button onclick="window.location.href='index.html'">&laquo; Powrót do spisu</button>
+                            <a href="javascript:window.print()" style="margin-left: 15px;">Drukuj plan</a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        `;
+        await zastosujKonfiguracje();
+    }
+
+window.pokazPlanSal = async function(nazwaSali) {
+        const plany = await pobierzKolekcje("plany_lekcji");
+        const oddzialy = await pobierzKolekcje("oddzialy");
+        
+        const dni = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek"];
+        let siatkaSali = {};
+        let godzinyZbiorczo = {};
+        let powiazanePlany = [];
+
+        plany.forEach(p => {
+            const oddz = oddzialy.find(o => o.id === p.oddzialId);
+            const oddzialNazwa = oddz ? oddz.nazwa : "Nieznana klasa";
+            const oddzialId = p.oddzialId;
+            
+            let zawieraSale = false;
+            if (p.godziny) {
+                Object.keys(p.godziny).forEach(nr => { godzinyZbiorczo[nr] = p.godziny[nr]; });
+            }
+            
+            dni.forEach(dzien => {
+                if (p.siatka && p.siatka[dzien]) {
+                    Object.keys(p.siatka[dzien]).forEach(i => {
+                        const lekcje = p.siatka[dzien][i];
+                        const arr = Array.isArray(lekcje) ? lekcje : [lekcje];
+                        arr.forEach(lekcja => {
+                            if (lekcja && lekcja.sala === nazwaSali) {
+                                zawieraSale = true;
+                                if (!siatkaSali[dzien]) siatkaSali[dzien] = {};
+                                const klasaLink = `<a class="k" onclick="pokazPlanOddzialu('${oddzialId}')">${oddzialNazwa}</a>`;
+                                if (!siatkaSali[dzien][i]) siatkaSali[dzien][i] = [];
+                                siatkaSali[dzien][i].push({
+                                    grupa: lekcja.grupa,
+                                    przedmiot: lekcja.przedmiot,
+                                    nauczyciel: lekcja.nauczyciel,
+                                    kontekstInfo: klasaLink
+                                });
+                            }
+                        });
+                    });
+                }
+            });
+
+            if (zawieraSale) {
+                powiazanePlany.push(p);
+            }
+        });
+
+        let wiersze = "";
+        const numeryGodzin = Object.keys(godzinyZbiorczo).sort((a,b) => Number(a)-Number(b));
+        
+        if (numeryGodzin.length > 0) {
+            numeryGodzin.forEach(i => {
+                const h = godzinyZbiorczo[i];
+                wiersze += `<tr>
+                    <td class="nr">${i}</td>
+                    <td class="g">${h.od} - ${h.do}</td>`;
+                dni.forEach(dzien => {
+                    let cellText = "&nbsp;";
+                    if (siatkaSali[dzien] && siatkaSali[dzien][i]) {
+                        cellText = renderujKomorkeLekcji(siatkaSali[dzien][i].map(l => ({
+                            grupa: l.grupa,
+                            przedmiot: l.przedmiot,
+                            nauczyciel: l.nauczyciel,
+                            sala: null
+                        })), 'sala', siatkaSali[dzien][i].map(l => l.kontekstInfo).join(', '));
+                    }
+                    wiersze += `<td class="l">${cellText}</td>`;
+                });
+                wiersze += `</tr>`;
+            });
+        } else {
+            wiersze = `<tr><td colspan="7" class="l">Brak wpisów dla sali</td></tr>`;
+        }
+
+        let dataObowiazywaniaTxt = '';
+        let dataWygenerowaniaTxt = '';
+
+        if (powiazanePlany.length > 0) {
+            const obowiazujace = powiazanePlany.map(p => p.dataObowiazywania).filter(Boolean);
+            if (obowiazujace.length > 0) {
+                dataObowiazywaniaTxt = obowiazujace[0];
+            }
+            const wygenerowane = powiazanePlany.map(p => p.dataWygenerowania).filter(Boolean);
+            if (wygenerowane.length > 0) {
+                dataWygenerowaniaTxt = wygenerowane[wygenerowane.length - 1];
+            } else {
+                const now = new Date();
+                dataWygenerowaniaTxt = `${now.getDate()}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()}`;
+            }
+        }
+
+        document.getElementById('app').innerHTML = `
+            <table border="0" cellpadding="0" cellspacing="0" width="100%" class="tabtytul-szczegoly">
+                <tr>
+                    <td class="tytul-szczegoly">
+                        <img src="images/pusty.gif" height="50" width="1">
+                        <span class="tytulnapis-szczegoly">${formatSala(nazwaSali)}</span>
+                    </td>
+                </tr>
+            </table>
+            <div align="center" style="margin-top: 15px;">
+                <table border="0" cellpadding="10" cellspacing="0">
+                    <tr><td>
+                        <table border="1" cellspacing="0" cellpadding="4" class="tabela-szczegoly">
+                            <tr>
+                                <th>Nr</th>
+                                <th>Godz</th>
+                                ${dni.map(d => `<th>${d}</th>`).join('')}
+                            </tr>
+                            ${wiersze}
+                            <tr>
+                                <td colspan="7" style="padding: 10px 4px; border: none; background: transparent;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                        <tr>
+                                            <td style="text-align: left; vertical-align: top; border: none; background: transparent; font-weight: bold;">
+                                                Obowiązuje od: ${dataObowiazywaniaTxt}
+                                            </td>
+                                            <td style="text-align: right; vertical-align: middle; border: none; background: transparent; white-space: normal; word-break: break-word;">
+                                                ${dataWygenerowaniaTxt ? `
+                                                <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px;">
+                                                    <span style="white-space: normal; text-align: right; max-width: 350px;">
+                                                        wygenerowano ${dataWygenerowaniaTxt} za pomocą programu Plan lekcji Optivum firmy VULCAN
+                                                    </span>
+                                                    <img src="plan_logo.gif" alt="VULCAN Logo" style="height: 35px; width: auto; vertical-align: middle;">
+                                                </div>` : ''}
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td></tr>
+                    <tr>
+                        <td align="left" class="print-hide">
+                            <button onclick="window.location.href='index.html'">&laquo; Powrót do spisu</button>
+                            <a href="javascript:window.print()" style="margin-left: 15px;">Drukuj plan</a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        `;
+        await zastosujKonfiguracje();
+    }
+
+    window.renderLoginView = function() {
+        const currentHeaderBg = getComputedStyle(document.documentElement).getPropertyValue('--bg-header').trim() || '#80c2ab';
+        document.getElementById('app').innerHTML = `
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+                <div class="box-center">
+                    <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="margin: 0 auto; width: 100%;">
+                        <tr><th colspan="2" style="background:${currentHeaderBg}; color:#fff; padding:6px; text-align:center;">Logowanie Administratora</th></tr>
+                        <tr><td width="30%" style="text-align:right;"><strong>Login:</strong></td><td style="text-align:left;"><input type="text" id="login-input"></td></tr>
+                        <tr><td style="text-align:right;"><strong>Hasło:</strong></td><td style="text-align:left;"><input type="password" id="pass-input"></td></tr>
+                        <tr>
+                            <td colspan="2" style="text-align:center;">
+                                <button id="zaloguj-btn" style="width:100%; margin-bottom:5px;">Zaloguj się</button>
+                                <button onclick="renderRegisterView()" style="width:100%;">Załóż nowe konto</button>
+                                <div id="auth-komunikat"></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('zaloguj-btn').addEventListener('click', async (e) => {
+            const btn = e.target;
+            const login = document.getElementById('login-input').value.trim();
+            const haslo = document.getElementById('pass-input').value.trim();
+            const komunikat = document.getElementById('auth-komunikat');
+
+            if (!login || !haslo) { komunikat.className = "error"; komunikat.innerText = "Wprowadź dane!"; return; }
+
+            try {
+                btn.disabled = true;
+                const q = query(collection(db, "admini"), where("login", "==", login), where("haslo", "==", haslo));
+                const querySnapshot = await getDocs(q);
+
+                if (!querySnapshot.empty) {
+                    czyZalogowany = true;
+                    renderAdminPanel();
+                } else {
+                    komunikat.className = "error"; komunikat.innerText = "Błędne dane!"; btn.disabled = false;
+                }
+            } catch (error) {
+                komunikat.className = "error"; komunikat.innerText = "Błąd: " + error.message; btn.disabled = false;
+            }
+        });
+        zastosujKonfiguracje();
+    }
+
+    window.renderRegisterView = function() {
+        const currentHeaderBg = getComputedStyle(document.documentElement).getPropertyValue('--bg-header').trim() || '#80c2ab';
+        document.getElementById('app').innerHTML = `
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+                <div class="box-center">
+                    <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="margin: 0 auto; width: 100%;">
+                        <tr><th colspan="2" style="background:${currentHeaderBg}; color:#fff; padding:6px; text-align:center;">Rejestracja Administratora</th></tr>
+                        <tr><td width="30%" style="text-align:right;"><strong>Nowy Login:</strong></td><td style="text-align:left;"><input type="text" id="reg-login"></td></tr>
+                        <tr><td style="text-align:right;"><strong>Nowe Hasło:</strong></td><td style="text-align:left;"><input type="password" id="reg-pass"></td></tr>
+                        <tr>
+                            <td colspan="2" style="text-align:center;">
+                                <button id="zarejestruj-btn" style="width:100%; margin-bottom:5px;">Utwórz konto</button>
+                                <button onclick="renderLoginView()" style="width:100%;">Powrót</button>
+                                <div id="reg-komunikat"></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('zarejestruj-btn').addEventListener('click', async (e) => {
+            const btn = e.target;
+            const login = document.getElementById('reg-login').value.trim();
+            const haslo = document.getElementById('reg-pass').value.trim();
+            const komunikat = document.getElementById('reg-komunikat');
+
+            if (!login || !haslo) { komunikat.className = "error"; komunikat.innerText = "Wypełnij oba pola!"; return; }
+
+            try {
+                btn.disabled = true;
+                const q = query(collection(db, "admini"), where("login", "==", login));
+                const querySnapshot = await getDocs(q);
+
+                if (!querySnapshot.empty) {
+                    komunikat.className = "error"; komunikat.innerText = "Użytkownik o takim loginie już istnieje."; btn.disabled = false; return;
+                }
+
+                await addDoc(collection(db, "admini"), { login: login, haslo: haslo });
+                komunikat.className = "success"; komunikat.innerText = "Konto utworzone pomyślnie!";
+                setTimeout(renderLoginView, 1500);
+            } catch (error) {
+                komunikat.className = "error"; komunikat.innerText = "Błąd: " + error.message; btn.disabled = false;
+            }
+        });
+        zastosujKonfiguracje();
+    }
+
+    window.otworzModalEdycjiZasobu = async function(kolekcja, id, staryTekst = '') {
+        const existing = document.getElementById('dynamic-modal');
+        if (existing) existing.remove();
+
+        const currentHeaderBg = getComputedStyle(document.documentElement).getPropertyValue('--bg-header').trim() || '#80c2ab';
+        let tytulNazwa = "Edytuj zasób";
+        if (kolekcja === 'oddzialy') tytulNazwa = "Edytuj oddział (klasę)";
+        if (kolekcja === 'sale') tytulNazwa = "Edytuj salę";
+        if (kolekcja === 'przedmioty') tytulNazwa = "Edytuj przedmiot";
+
+        const modalOverlay = document.createElement('div');
+        modalOverlay.id = 'dynamic-modal';
+        modalOverlay.className = 'modal-overlay';
+        modalOverlay.innerHTML = `
+            <div class="modal-box">
+                <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="width:100%;">
+                    <tr><th style="background:${currentHeaderBg}; color:#fff; padding:6px;">${tytulNazwa}</th></tr>
+                    <tr><td style="padding: 10px 4px;"><input type="text" id="modal-input-val" value="${staryTekst}"></td></tr>
+                    <tr>
+                        <td style="text-align:center; padding-top:8px;">
+                            <button id="modal-zapisz-zasob-btn" style="margin-right:5px;">Zapisz zmiany</button>
+                            <button onclick="document.getElementById('dynamic-modal').remove()">Anuluj</button>
+                            <div id="modal-komunikat"></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        `;
+        document.body.appendChild(modalOverlay);
+        const inputField = document.getElementById('modal-input-val');
+        inputField.focus();
+        inputField.select();
+
+        inputField.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('modal-zapisz-zasob-btn').click();
+            }
+        });
+
+        document.getElementById('modal-zapisz-zasob-btn').onclick = async function() {
+            const val = inputField.value.trim();
+            const komunikat = document.getElementById('modal-komunikat');
+            if (!val) {
+                komunikat.className = "error";
+                komunikat.innerText = "Nazwa nie może być pusta!";
+                return;
+            }
+            try {
+                await updateDoc(doc(db, kolekcja, id), { nazwa: val });
+                document.getElementById('dynamic-modal').remove();
+                renderAdminPanel(edytowanyPlanId ? { id: edytowanyPlanId, oddzialId: document.getElementById('admin-oddzial-id').value } : null);
+            } catch (e) {
+                komunikat.className = "error";
+                komunikat.innerText = "Błąd: " + e.message;
+            }
+        };
+    };
+
+    window.otworzModalDodawania = function(kolekcja, tytul, placeholder) {
+        const existing = document.getElementById('dynamic-modal');
+        if (existing) existing.remove();
+
+        const currentHeaderBg = getComputedStyle(document.documentElement).getPropertyValue('--bg-header').trim() || '#80c2ab';
+
+        const modalOverlay = document.createElement('div');
+        modalOverlay.id = 'dynamic-modal';
+        modalOverlay.className = 'modal-overlay';
+        modalOverlay.innerHTML = `
+            <div class="modal-box">
+                <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="width:100%;">
+                    <tr><th style="background:${currentHeaderBg}; color:#fff; padding:6px;">${tytul}</th></tr>
+                    <tr><td style="padding: 10px 4px;"><input type="text" id="modal-input-val" placeholder="${placeholder}"></td></tr>
+                    <tr>
+                        <td style="text-align:center; padding-top:8px;">
+                            <button id="modal-zapisz-btn" style="margin-right:5px;">Zapisz</button>
+                            <button onclick="document.getElementById('dynamic-modal').remove()">Anuluj</button>
+                            <div id="modal-komunikat"></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        `;
+        document.body.appendChild(modalOverlay);
+        const inputField = document.getElementById('modal-input-val');
+        inputField.focus();
+
+        inputField.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('modal-zapisz-btn').click();
+            }
+        });
+
+        document.getElementById('modal-zapisz-btn').onclick = async function() {
+            const val = inputField.value.trim();
+            const komunikat = document.getElementById('modal-komunikat');
+            if (!val) {
+                komunikat.className = "error";
+                komunikat.innerText = "Pole nie może być puste!";
+                return;
+            }
+            try {
+                await addDoc(collection(db, kolekcja), { nazwa: val });
+                document.getElementById('dynamic-modal').remove();
+                renderAdminPanel(edytowanyPlanId ? { id: edytowanyPlanId, oddzialId: document.getElementById('admin-oddzial-id').value } : null);
+            } catch (e) {
+                komunikat.className = "error";
+                komunikat.innerText = "Błąd: " + e.message;
+            }
+        };
+    };
+
+    window.otworzModalNauczyciela = async function(nauczycielId = null) {
+        let dane = { imie: '', nazwisko: '', inicjaly: '', formatPlan: 'globalny', formatNaglowek: 'globalny' };
+        if (nauczycielId) {
+            const docSnap = await getDoc(doc(db, "nauczyciele", nauczycielId));
+            if (docSnap.exists()) dane = docSnap.data();
+        }
+
+        const existing = document.getElementById('dynamic-modal');
+        if (existing) existing.remove();
+
+        const currentHeaderBg = getComputedStyle(document.documentElement).getPropertyValue('--bg-header').trim() || '#80c2ab';
+
+        const modalOverlay = document.createElement('div');
+        modalOverlay.id = 'dynamic-modal';
+        modalOverlay.className = 'modal-overlay';
+        modalOverlay.innerHTML = `
+            <div class="modal-box" style="width: 420px;">
+                <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="width:100%;">
+                    <tr><th style="background:${currentHeaderBg}; color:#fff; padding:6px;">${nauczycielId ? 'Edytuj Nauczyciela' : 'Dodaj Nauczyciela'}</th></tr>
+                    <tr><td style="padding: 8px;">
+                        <label><strong>Imię:</strong></label>
+                        <input type="text" id="n-imie" value="${dane.imie || ''}" placeholder="np. Jan">
+                        <label style="margin-top:5px; display:block;"><strong>Nazwisko:</strong></label>
+                        <input type="text" id="n-nazwisko" value="${dane.nazwisko || ''}" placeholder="np. Nowak">
+                        <label style="margin-top:5px; display:block;"><strong>Inicjały (automatyczne):</strong></label>
+                        <input type="text" id="n-inicjaly" value="${dane.inicjaly || ''}" placeholder="np. JN">
+                        <label style="margin-top:5px; display:block;"><strong>Wyświetlanie na planie:</strong></label>
+                        <select id="n-format-plan">
+                            <option value="globalny" ${!dane.formatPlan || dane.formatPlan === 'globalny' ? 'selected' : ''}>-- Domyślny (z ustawień ogólnych) --</option>
+                            <option value="pelny" ${dane.formatPlan === 'pelny' ? 'selected' : ''}>Jan Nowak</option>
+                            <option value="imie_nazwisko_skrot" ${dane.formatPlan === 'imie_nazwisko_skrot' ? 'selected' : ''}>J. Nowak (JN)</option>
+                            <option value="nazwisko_imie" ${dane.formatPlan === 'nazwisko_imie' ? 'selected' : ''}>Nowak Jan (JN)</option>
+                            <option value="inicjaly" ${dane.formatPlan === 'inicjaly' ? 'selected' : ''}>JN</option>
+                            <option value="tylko_inicjaly" ${dane.formatPlan === 'tylko_inicjaly' ? 'selected' : ''}>J. Nowak</option>
+                            <option value="nazwisko" ${dane.formatPlan === 'nazwisko' ? 'selected' : ''}>Nowak</option>
+                        </select>
+                        <label style="margin-top:5px; display:block;"><strong>Wyświetlanie w nagłówku / szczegółach:</strong></label>
+                        <select id="n-format-naglowek">
+                            <option value="globalny" ${!dane.formatNaglowek || dane.formatNaglowek === 'globalny' ? 'selected' : ''}>-- Domyślny (z ustawień ogólnych) --</option>
+                            <option value="pelny" ${dane.formatNaglowek === 'pelny' ? 'selected' : ''}>Jan Nowak</option>
+                            <option value="imie_nazwisko_skrot" ${dane.formatNaglowek === 'imie_nazwisko_skrot' ? 'selected' : ''}>J. Nowak (JN)</option>
+                            <option value="nazwisko_imie" ${dane.formatNaglowek === 'nazwisko_imie' ? 'selected' : ''}>Nowak Jan (JN)</option>
+                            <option value="inicjaly" ${dane.formatNaglowek === 'inicjaly' ? 'selected' : ''}>JN</option>
+                            <option value="tylko_inicjaly" ${dane.formatNaglowek === 'tylko_inicjaly' ? 'selected' : ''}>J. Nowak</option>
+                            <option value="nazwisko" ${dane.formatNaglowek === 'nazwisko' ? 'selected' : ''}>Nowak</option>
+                        </select>
+                    </td></tr>
+                    <tr>
+                        <td style="text-align:center; padding-top:8px;">
+                            <button id="modal-zapisz-nauczyciela-btn" style="margin-right:5px;">Zapisz</button>
+                            <button onclick="document.getElementById('dynamic-modal').remove()">Anuluj</button>
+                            <div id="modal-komunikat"></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        `;
+        document.body.appendChild(modalOverlay);
+
+        const imieInput = document.getElementById('n-imie');
+        const nazwiskoInput = document.getElementById('n-nazwisko');
+        const inicjalyInput = document.getElementById('n-inicjaly');
+
+        function aktualizujInicjaly() {
+            const imie = imieInput.value.trim();
+            const nazwisko = nazwiskoInput.value.trim();
+            let init = '';
+            if (imie) init += imie.charAt(0).toUpperCase();
+            if (nazwisko) init += nazwisko.charAt(0).toUpperCase();
+            inicjalyInput.value = init;
+        }
+
+        imieInput.addEventListener('input', aktualizujInicjaly);
+        nazwiskoInput.addEventListener('input', aktualizujInicjaly);
+
+        document.getElementById('modal-zapisz-nauczyciela-btn').onclick = async function() {
+            const imie = imieInput.value.trim();
+            const nazwisko = nazwiskoInput.value.trim();
+            const inicjaly = inicjalyInput.value.trim();
+            const formatPlan = document.getElementById('n-format-plan').value;
+            const formatNaglowek = document.getElementById('n-format-naglowek').value;
+            const komunikat = document.getElementById('modal-komunikat');
+
+            if (!imie || !nazwisko) {
+                komunikat.className = "error";
+                komunikat.innerText = "Imię i nazwisko są wymagane!";
+                return;
+            }
+
+            const nazwa = `${imie} ${nazwisko}`;
+
+            try {
+                const daneZasobu = { imie, nazwisko, inicjaly, nazwa, formatPlan, formatNaglowek };
+                if (nauczycielId) {
+                    await updateDoc(doc(db, "nauczyciele", nauczycielId), daneZasobu);
+                } else {
+                    await addDoc(collection(db, "nauczyciele"), daneZasobu);
+                }
+                document.getElementById('dynamic-modal').remove();
+                await odswiezCacheNauczycieli();
+                renderAdminPanel(edytowanyPlanId ? { id: edytowanyPlanId, oddzialId: document.getElementById('admin-oddzial-id').value } : null);
+            } catch (e) {
+                komunikat.className = "error";
+                komunikat.innerText = "Błąd: " + e.message;
+            }
+        };
+    };
+
+    window.otworzModalPrzypisaniaPrzedmiotow = async function(nauczycielId, nauczycielNazwa) {
+        const przedmioty = await pobierzKolekcje("przedmioty");
+        const nauczycielDoc = await getDoc(doc(db, "nauczyciele", nauczycielId));
+        const daneNauczyciela = nauczycielDoc.exists() ? nauczycielDoc.data() : {};
+        const przypisane = daneNauczyciela.przedmioty || [];
+
+        const existing = document.getElementById('dynamic-modal');
+        if (existing) existing.remove();
+
+        const currentHeaderBg = getComputedStyle(document.documentElement).getPropertyValue('--bg-header').trim() || '#80c2ab';
+
+        let przedmiotyCheckboxes = przedmioty.length > 0 ? przedmioty.map(p => {
+            const checked = przypisane.includes(p.nazwa) ? 'checked' : '';
+            return `<label style="display:block; margin-bottom:4px; cursor:pointer;"><input type="checkbox" value="${p.nazwa}" ${checked} style="width:auto; margin-right:5px;">${p.nazwa}</label>`;
+        }).join('') : 'Brak zdefiniowanych przedmiotów w bazie.';
+
+        const modalOverlay = document.createElement('div');
+        modalOverlay.id = 'dynamic-modal';
+        modalOverlay.className = 'modal-overlay';
+        modalOverlay.innerHTML = `
+            <div class="modal-box" style="width: 350px;">
+                <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="width:100%;">
+                    <tr><th style="background:${currentHeaderBg}; color:#fff; padding:6px;">Przedmioty: ${nauczycielNazwa}</th></tr>
+                    <tr><td style="padding: 10px; max-height: 220px; overflow-y: auto;">${przedmiotyCheckboxes}</td></tr>
+                    <tr>
+                        <td style="text-align:center; padding-top:8px;">
+                            <button id="modal-zapisz-przedmioty-btn" style="margin-right:5px;">Zapisz</button>
+                            <button onclick="document.getElementById('dynamic-modal').remove()">Anuluj</button>
+                            <div id="modal-komunikat"></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        `;
+        document.body.appendChild(modalOverlay);
+
+        document.getElementById('modal-zapisz-przedmioty-btn').onclick = async function() {
+            const checkboxes = modalOverlay.querySelectorAll('input[type="checkbox"]');
+            const wybrane = [];
+            checkboxes.forEach(cb => {
+                if (cb.checked) wybrane.push(cb.value);
+            });
+
+            const komunikat = document.getElementById('modal-komunikat');
+            try {
+                await updateDoc(doc(db, "nauczyciele", nauczycielId), { przedmioty: wybrane });
+                document.getElementById('dynamic-modal').remove();
+                renderAdminPanel(edytowanyPlanId ? { id: edytowanyPlanId, oddzialId: document.getElementById('admin-oddzial-id').value } : null);
+            } catch (e) {
+                komunikat.className = "error";
+                komunikat.innerText = "Błąd: " + e.message;
+            }
+        };
+    };
+
+    window.otworzModalGeneratoraPlanu = async function() {
+        const oddzialy = await pobierzKolekcje("oddzialy");
+        const przedmioty = await pobierzKolekcje("przedmioty");
+        const nauczyciele = await pobierzKolekcje("nauczyciele");
+        const sale = await pobierzKolekcje("sale");
+
+        const existing = document.getElementById('dynamic-modal');
+        if (existing) existing.remove();
+
+        const currentHeaderBg = getComputedStyle(document.documentElement).getPropertyValue('--bg-header').trim() || '#80c2ab';
+
+        let oddzialyOpts = oddzialy.map(o => `<option value="${o.id}">${o.nazwa}</option>`).join('');
+        let saleOpts = '<option value="">-- losowa sala --</option>' + sale.map(s => `<option value="${s.nazwa}">${s.nazwa}</option>`).join('');
+        
+        let przedmiotyRows = przedmioty.map(p => `
+            <tr>
+                <td>${p.nazwa}</td>
+                <td><input type="number" min="0" max="10" value="0" data-przedmiot="${p.nazwa}" style="width: 60px;"></td>
+                <td><select data-przedmiot-sala="${p.nazwa}" style="width: 110px;">${saleOpts}</select></td>
+                <td>
+                    <select data-przedmiot-pozycja="${p.nazwa}" style="width: 100px;">
+                        <option value="dowolna">Dowolna</option>
+                        <option value="poczatek">Początek</option>
+                        <option value="koniec">Koniec</option>
+                    </select>
+                </td>
+            </tr>
+        `).join('');
+
+        const modalOverlay = document.createElement('div');
+        modalOverlay.id = 'dynamic-modal';
+        modalOverlay.className = 'modal-overlay';
+        modalOverlay.innerHTML = `
+            <div class="modal-box" style="width: 540px;">
+                <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="width:100%;">
+                    <tr><th colspan="2" style="background:${currentHeaderBg}; color:#fff; padding:6px;">Generator Planu Lekcji (z wymuszaniem pozycji)</th></tr>
+                    <tr>
+                        <td><strong>Oddział (Klasa):</strong></td>
+                        <td><select id="gen-oddzial-id">${oddzialyOpts}</select></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data obowiązywania od:</strong></td>
+                        <td><input type="text" id="gen-data-obowiazywania" value="10.09.2026r." style="width: 200px;"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <strong>Przedmioty, godziny, sala i preferowana pozycja:</strong>
+                            <div style="max-height: 200px; overflow-y: auto; margin-top: 5px;">
+                                <table border="1" cellpadding="2" cellspacing="0" style="width: 100%; border-collapse: collapse; background:#fff;">
+                                    <tr><th>Przedmiot</th><th>Godz</th><th>Sala</th><th>Pozycja</th></tr>
+                                    ${przedmiotyRows || '<tr><td colspan="4">Brak przedmiotów w bazie</td></tr>'}
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align:center; padding-top:10px;">
+                            <button id="modal-generuj-btn" style="margin-right:5px;">Generuj i Zapisz Plan</button>
+                            <button onclick="document.getElementById('dynamic-modal').remove()">Anuluj</button>
+                            <div id="gen-komunikat" style="margin-top:5px;"></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        `;
+        document.body.appendChild(modalOverlay);
+
+        document.getElementById('modal-generuj-btn').onclick = async function() {
+            const btn = this;
+            const oddzialId = document.getElementById('gen-oddzial-id').value;
+            const dataObowiazywania = document.getElementById('gen-data-obowiazywania').value.trim() || '10.09.2026r.';
+            const now = new Date();
+            const dataWygenerowania = `${now.getDate()}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()}`;
+            const komunikat = document.getElementById('gen-komunikat');
+
+            if (!oddzialId) {
+                komunikat.className = "error";
+                komunikat.innerText = "Wybierz oddział!";
+                return;
+            }
+
+            let zapotrzebowanie = {};
+            let preferowaneSale = {};
+            let preferowanePozycje = {};
+            const inputs = modalOverlay.querySelectorAll('input[type="number"]');
+            let sumaGodzin = 0;
+            inputs.forEach(inp => {
+                const prj = inp.getAttribute('data-przedmiot');
+                const godz = parseInt(inp.value) || 0;
+                if (godz > 0) {
+                    zapotrzebowanie[prj] = godz;
+                    sumaGodzin += godz;
+                    const salaVal = modalOverlay.querySelector(`select[data-przedmiot-sala="${prj}"]`).value;
+                    if (salaVal) preferowaneSale[prj] = salaVal;
+                    const pozVal = modalOverlay.querySelector(`select[data-przedmiot-pozycja="${prj}"]`).value;
+                    if (pozVal) preferowanePozycje[prj] = pozVal;
+                }
+            });
+
+            if (sumaGodzin === 0) {
+                komunikat.className = "error";
+                komunikat.innerText = "Wprowadź przynajmniej jedną godzinę przedmiotu!";
+                return;
+            }
+
+            btn.disabled = true;
+            komunikat.className = "";
+            komunikat.innerText = "Generowanie planu...";
+
+            const planyWszystkie = await pobierzKolekcje("plany_lekcji");
+            let zajeciNauczyciele = {};
+            let zajeteSale = {};
+
+            planyWszystkie.forEach(p => {
+                if (p.oddzialId === oddzialId) return;
+                if (p.siatka) {
+                    Object.keys(p.siatka).forEach(dzien => {
+                        if (!zajeciNauczyciele[dzien]) zajeciNauczyciele[dzien] = {};
+                        if (!zajeteSale[dzien]) zajeteSale[dzien] = {};
+                        Object.keys(p.siatka[dzien]).forEach(nr => {
+                            if (!zajeciNauczyciele[dzien][nr]) zajeciNauczyciele[dzien][nr] = new Set();
+                            if (!zajeteSale[dzien][nr]) zajeteSale[dzien][nr] = new Set();
+
+                            const lekcje = Array.isArray(p.siatka[dzien][nr]) ? p.siatka[dzien][nr] : [p.siatka[dzien][nr]];
+                            lekcje.forEach(l => {
+                                if (l.nauczyciel) zajeciNauczyciele[dzien][nr].add(l.nauczyciel);
+                                if (l.sala) zajeteSale[dzien][nr].add(l.sala);
+                            });
+                        });
+                    });
+                }
+            });
+
+            const dni = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek"];
+            const godziny = await pobierzDzwonki();
+            const numeryGodzin = Object.keys(godziny).sort((a,b) => Number(a)-Number(b));
+
+            let siatka = {};
+            dni.forEach(d => siatka[d] = {});
+
+            let zadaniaPoczatkowe = [];
+            let zadaniaKoncowe = [];
+            let zadaniaDowolne = [];
+
+            Object.keys(zapotrzebowanie).forEach(przedmiot => {
+                const ile = zapotrzebowanie[przedmiot];
+                const poz = preferowanePozycje[przedmiot] || 'dowolna';
+                for (let i = 0; i < ile; i++) {
+                    if (poz === 'poczatek') zadaniaPoczatkowe.push({ przedmiot });
+                    else if (poz === 'koniec') zadaniaKoncowe.push({ przedmiot });
+                    else zadaniaDowolne.push({ przedmiot });
+                }
+            });
+
+            zadaniaDowolne.sort(() => Math.random() - 0.5);
+
+            let sukces = true;
+            let nieprzydzielone = [];
+
+            async function umiescZadania(listaZadan, trybPozycji) {
+                for (let zadanie of listaZadan) {
+                    const przedmiot = zadanie.przedmiot;
+                    const pasujacyNauczyciele = nauczyciele.filter(n => n.przedmioty && n.przedmioty.includes(przedmiot));
+                    
+                    let przydzielono = false;
+                    let shuffledDni = [...dni].sort(() => Math.random() - 0.5);
+                    
+                    let godzinyKolejnosc = [...numeryGodzin];
+                    if (trybPozycji === 'poczatek') {
+                        godzinyKolejnosc.sort((a,b) => Number(a) - Number(b));
+                    } else if (trybPozycji === 'koniec') {
+                        godzinyKolejnosc.sort((a,b) => Number(b) - Number(a));
+                    } else {
+                        godzinyKolejnosc.sort(() => Math.random() - 0.5);
+                    }
+
+                    slotLoop:
+                    for (let dzien of shuffledDni) {
+                        for (let nr of godzinyKolejnosc) {
+                            if (siatka[dzien][nr] && siatka[dzien][nr].length > 0) continue;
+
+                            let tList = [...pasujacyNauczyciele].sort(() => Math.random() - 0.5);
+                            let sList = [];
+                            const prefSala = preferowaneSale[przedmiot];
+                            if (prefSala) {
+                                const foundSala = sale.find(s => s.nazwa === prefSala);
+                                if (foundSala) sList.push(foundSala);
+                            }
+                            sale.forEach(s => {
+                                if (!sList.includes(s)) sList.push(s);
+                            });
+
+                            for (let t of tList) {
+                                const nName = t.nazwa;
+                                if (zajeciNauczyciele[dzien]?.[nr]?.has(nName)) continue;
+
+                                for (let s of sList) {
+                                    const sName = s.nazwa;
+                                    if (zajeteSale[dzien]?.[nr]?.has(sName)) continue;
+
+                                    if (!siatka[dzien][nr]) siatka[dzien][nr] = [];
+                                    siatka[dzien][nr].push({
+                                        grupa: "",
+                                        przedmiot: przedmiot,
+                                        nauczyciel: nName,
+                                        sala: sName
+                                    });
+
+                                    if (!zajeciNauczyciele[dzien]) zajeciNauczyciele[dzien] = {};
+                                    if (!zajeciNauczyciele[dzien][nr]) zajeciNauczyciele[dzien][nr] = new Set();
+                                    zajeciNauczyciele[dzien][nr].add(nName);
+
+                                    if (!zajeteSale[dzien]) zajeteSale[dzien] = {};
+                                    if (!zajeteSale[dzien][nr]) zajeteSale[dzien][nr] = new Set();
+                                    zajeteSale[dzien][nr].add(sName);
+
+                                    przydzielono = true;
+                                    break slotLoop;
+                                }
+                            }
+                        }
+                    }
+
+                    if (!przydzielono) {
+                        sukces = false;
+                        nieprzydzielone.push(przedmiot);
+                    }
+                }
+            }
+
+            await umiescZadania(zadaniaPoczatkowe, 'poczatek');
+            await umiescZadania(zadaniaKoncowe, 'koniec');
+            await umiescZadania(zadaniaDowolne, 'dowolna');
+
+            try {
+                const q = query(collection(db, "plany_lekcji"), where("oddzialId", "==", oddzialId));
+                const querySnapshot = await getDocs(q);
+                
+                if (!querySnapshot.empty) {
+                    const existingDocId = querySnapshot.docs[0].id;
+                    await updateDoc(doc(db, "plany_lekcji", existingDocId), { oddzialId, godziny, siatka, dataObowiazywania, dataWygenerowania });
+                } else {
+                    await addDoc(collection(db, "plany_lekcji"), { oddzialId, godziny, siatka, dataObowiazywania, dataWygenerowania });
+                }
+
+                if (sukces) {
+                    komunikat.className = "success";
+                    komunikat.innerText = "Plan wygenerowany i zapisany pomyślnie!";
+                } else {
+                    komunikat.className = "error";
+                    komunikat.innerText = `Plan zapisany z brakami. Nie udało się zmieścić przedmiotów: ${nieprzydzielone.join(', ')}.`;
+                }
+                setTimeout(() => {
+                    document.getElementById('dynamic-modal').remove();
+                    renderAdminPanel();
+                }, 2500);
+            } catch (error) {
+                komunikat.className = "error";
+                komunikat.innerText = "Błąd zapisu: " + error.message;
+                btn.disabled = false;
+            }
+        };
+    };
+
+    window.edytujDzwonekPrompt = async function(nr, staryOd, staryDo) {
+        const nowyOd = prompt("Podaj nową godzinę OD (np. 8:00):", staryOd);
+        if (nowyOd === null) return;
+        const nowyDo = prompt("Podaj nową godzinę DO (np. 8:45):", staryDo);
+        if (nowyDo === null) return;
+
+        let dzwonki = await pobierzDzwonki();
+        dzwonki[nr] = { od: nowyOd.trim(), do: nowyDo.trim() };
+        try {
+            await setDoc(doc(db, "ustawienia", "dzwonki"), { godziny: dzwonki }, { merge: true });
+            renderAdminPanel(edytowanyPlanId ? { id: edytowanyPlanId, oddzialId: document.getElementById('admin-oddzial-id').value } : null);
+        } catch(e) {
+            alert("Błąd zapisu dzwonka: " + e.message);
+        }
+    };
+
+    window.dodajLubAktualizujDzwonek = async function() {
+        const nr = document.getElementById('dzwonek-new-nr').value.trim();
+        const od = document.getElementById('dzwonek-new-od').value.trim();
+        const doH = document.getElementById('dzwonek-new-do').value.trim();
+        if (!nr || !od || !doH) {
+            alert("Wypełnij wszystkie pola dzwonka!");
+            return;
+        }
+        let dzwonki = await pobierzDzwonki();
+        dzwonki[nr] = { od, do: doH };
+        try {
+            await setDoc(doc(db, "ustawienia", "dzwonki"), { godziny: dzwonki }, { merge: true });
+            renderAdminPanel(edytowanyPlanId ? { id: edytowanyPlanId, oddzialId: document.getElementById('admin-oddzial-id').value } : null);
+        } catch(e) {
+            alert("Błąd zapisu dzwonka: " + e.message);
+        }
+    };
+
+    window.usunDzwonek = async function(nr) {
+        if (!confirm(`Usunąć godzinę lekcyjną nr ${nr}?`)) return;
+        let dzwonki = await pobierzDzwonki();
+        delete dzwonki[nr];
+        try {
+            await setDoc(doc(db, "ustawienia", "dzwonki"), { godziny: dzwonki }, { merge: true });
+            renderAdminPanel(edytowanyPlanId ? { id: edytowanyPlanId, oddzialId: document.getElementById('admin-oddzial-id').value } : null);
+        } catch(e) {
+            alert("Błąd usuwania dzwonka: " + e.message);
+        }
+    };
+
+    window.edytujGodzineWiersza = function(btnElem, nr) {
+        const tr = btnElem.closest('tr');
+        const staryOd = tr.getAttribute('data-od');
+        const staryDo = tr.getAttribute('data-do');
+        const nowyOd = prompt("Podaj nową godzinę OD:", staryOd);
+        if (nowyOd === null) return;
+        const nowyDo = prompt("Podaj nową godzinę DO:", staryDo);
+        if (nowyDo === null) return;
+
+        tr.setAttribute('data-od', nowyOd.trim());
+        tr.setAttribute('data-do', nowyDo.trim());
+        tr.querySelector('.g').innerHTML = `${nowyOd.trim()} - ${nowyDo.trim()} <button onclick="edytujGodzineWiersza(this, '${nr}')" style="font-size:9px; padding:1px 3px; margin-left:5px;">Edytuj</button>`;
+    };
+
+    window.dodajWierszGodziny = function() {
+        const nr = document.getElementById('input-new-nr').value.trim();
+        const od = document.getElementById('input-new-od').value.trim();
+        const doH = document.getElementById('input-new-do').value.trim();
+        if (!nr || !od || !doH) {
+            alert("Wypełnij wszystkie pola nowej godziny!");
+            return;
+        }
+        const tbody = document.getElementById('edytor-tbody');
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-nr', nr);
+        tr.setAttribute('data-od', od);
+        tr.setAttribute('data-do', doH);
+
+        const dni = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek"];
+        let rowHTML = `
+            <td class="nr" style="text-align:center;">${nr}</td>
+            <td class="g" style="text-align:center; white-space:nowrap;">${od} - ${doH} <button onclick="edytujGodzineWiersza(this, '${nr}')" style="font-size:9px; padding:1px 3px; margin-left:5px;">Edytuj</button></td>
+        `;
+
+        dni.forEach(() => {
+            rowHTML += `<td class="l" style="vertical-align:top;">
+                <div class="grupy-kontener">
+                    <div class="grupa-item" style="margin-bottom:4px;">
+                        Gr: <input type="text" data-pole="grupa" value="" style="width:35px; display:inline-block;" placeholder="np. 1"><br>
+                        Przedmiot: <select data-pole="przedmiot" style="width:110px; display:inline-block;">
+                            <option value="">-- wybierz --</option>
+                        </select><br>
+                        Nauczyciel: <select data-pole="nauczyciel" style="width:110px; display:inline-block;">
+                            <option value="">-- wybierz --</option>
+                        </select><br>
+                        Sala: <select data-pole="sala" style="width:110px; display:inline-block;">
+                            <option value="">-- wybierz --</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="dodajGrupeDoKomorki(this)" style="font-size:9px; padding:2px 4px; margin-top:4px;">+ Grupa</button>
+            </td>`;
+        });
+        rowHTML += `<td style="text-align:center;"><button onclick="usunWierszGodziny(this)" style="color:red; padding:2px 5px;">Usuń</button></td>`;
+        tr.innerHTML = rowHTML;
+        tbody.appendChild(tr);
+    };
+
+    window.usunWierszGodziny = function(btn) {
+        btn.closest('tr').remove();
+    };
+
+    window.dodajGrupeDoKomorki = function(btn) {
+        const td = btn.closest('td');
+        const kontener = td.querySelector('.grupy-kontener');
+        const div = document.createElement('div');
+        div.className = 'grupa-item';
+        div.style.cssText = "margin-bottom:4px; border-top:1px solid #ccc; padding-top:4px;";
+        div.innerHTML = `
+            Gr: <input type="text" data-pole="grupa" value="" style="width:35px; display:inline-block;" placeholder="np. 1"><br>
+            Przedmiot: <select data-pole="przedmiot" style="width:110px; display:inline-block;">
+                <option value="">-- wybierz --</option>
+            </select><br>
+            Nauczyciel: <select data-pole="nauczyciel" style="width:110px; display:inline-block;">
+                <option value="">-- wybierz --</option>
+            </select><br>
+            Sala: <select data-pole="sala" style="width:110px; display:inline-block;">
+                <option value="">-- wybierz --</option>
+            </select>
+            <button onclick="this.closest('.grupa-item').remove()" style="color:red; font-size:9px; padding:1px 3px; margin-top:2px;">Usuń grupę</button>
+        `;
+        kontener.appendChild(div);
+    };
+
+    window.edytujPlan = function(planId) {
+        const plany = pobierzKolekcje("plany_lekcji").then(planyList => {
+            const p = planyList.find(x => x.id === planId);
+            if (p) {
+                renderAdminPanel(p);
+            }
+        });
+    };
+
+    window.anulujEdycje = function() {
+        renderAdminPanel();
+    };
+
+    window.usunPlan = async function(planId) {
+        if (!confirm("Czy na pewno chcesz usunąć ten plan?")) return;
+        try {
+            await deleteDoc(doc(db, "plany_lekcji", planId));
+            renderAdminPanel();
+        } catch(e) {
+            alert("Błąd usuwania planu: " + e.message);
+        }
+    };
+
+    window.usunZasob = async function(kolekcja, id) {
+        if (!confirm("Czy na pewno chcesz usunąć ten zasób?")) return;
+        try {
+            await deleteDoc(doc(db, kolekcja, id));
+            renderAdminPanel(edytowanyPlanId ? { id: edytowanyPlanId, oddzialId: document.getElementById('admin-oddzial-id').value } : null);
+        } catch(e) {
+            alert("Błąd usuwania zasobu: " + e.message);
+        }
+    };
+
+    window.zapiszMotywAdmin = async function() {
+        const motyw = document.getElementById('admin-theme-select').value;
+        await zmienMotyw(motyw);
+        alert("Motyw zmieniony pomyślnie!");
+    };
+
+    window.zapiszNaglowekAdmin = async function() {
+        const naglowek = document.getElementById('admin-naglowek-input').value.trim();
+        try {
+            await setDoc(doc(db, "ustawienia", "konfiguracja"), { naglowek }, { merge: true });
+            await zastosujKonfiguracje();
+            alert("Nagłówek zapisany!");
+        } catch(e) {
+            alert("Błąd: " + e.message);
+        }
+    };
+
+    window.zapiszOpcjeWyswietlania = async function() {
+        const trybSpisu = document.getElementById('admin-tryb-spisu-select').value;
+        const formatNauczycielaSpis = document.getElementById('admin-format-nauczyciela-spis').value;
+        const formatNauczyciela = document.getElementById('admin-format-nauczyciela').value;
+        const formatSali = document.getElementById('admin-format-sali').value;
+        try {
+            await setDoc(doc(db, "ustawienia", "konfiguracja"), { 
+                trybWyswietlaniaSpisu, 
+                formatNauczycielaSpis,
+                formatNauczyciela, 
+                formatSali 
+            }, { merge: true });
+            await zastosujKonfiguracje();
+            alert("Ustawienia wyświetlania zapisane!");
+        } catch(e) {
+            alert("Błąd: " + e.message);
+        }
+    };
+
+    window.zapiszWidocznoscPrzyciskuAdmina = async function() {
+        const pokazPrzyciskAdmina = document.getElementById('admin-btn-visibility-toggle').checked;
+        try {
+            await setDoc(doc(db, "ustawienia", "konfiguracja"), { pokazPrzyciskAdmina }, { merge: true });
+            await zastosujKonfiguracje();
+            alert("Ustawienie widoczności zapisane!");
+        } catch(e) {
+            alert("Błąd: " + e.message);
+        }
+    };
+
+    window.renderAdminPanel = async function(planEdycja = null) {
+        const config = await pobierzKonfiguracje();
+        await zastosujKonfiguracje();
+        const oddzialy = await pobierzKolekcje("oddzialy");
+        const nauczyciele = await pobierzKolekcje("nauczyciele");
+        const sale = await pobierzKolekcje("sale");
+        const przedmioty = await pobierzKolekcje("przedmioty");
+        const plany = await pobierzKolekcje("plany_lekcji");
+        const dzwonkiAktualne = await pobierzDzwonki();
+
+        edytowanyPlanId = planEdycja ? planEdycja.id : null;
+
+        let oddzialyList = oddzialy.map(o => `<li>${o.nazwa} <button onclick="otworzModalEdycjiZasobu('oddzialy', '${o.id}', '${o.nazwa}')" style="padding:1px 3px; font-size:9px;">Edytuj</button> <button onclick="usunZasob('oddzialy', '${o.id}')" style="color:red; padding:1px 3px; font-size:9px;">Usuń</button></li>`).join('');
+        
+        let nauczycieleList = nauczyciele.map(n => {
+            const przedmiotyTxt = n.przedmioty && n.przedmioty.length > 0 ? `<br><span style="color:#444; font-size:10px;">Przedmioty: ${n.przedmioty.join(', ')}</span>` : '';
+            const nazwaPokazowa = formatNauczyciel(n.nazwa, 'naglowek');
+            return `<li><b>${nazwaPokazowa}</b> <span style="font-size:10px; color:#666;">[${n.inicjaly || '-'}]</span>${przedmiotyTxt}<div style="margin-top:2px; margin-bottom:4px;"><button onclick="otworzModalPrzypisaniaPrzedmiotow('${n.id}', '${n.nazwa}')" style="padding:1px 3px; font-size:9px;">Przedmioty</button> <button onclick="otworzModalNauczyciela('${n.id}')" style="padding:1px 3px; font-size:9px;">Edytuj</button> <button onclick="usunZasob('nauczyciele', '${n.id}')" style="color:red; padding:1px 3px; font-size:9px;">Usuń</button></div></li>`;
+        }).join('');
+
+        let saleList = sale.map(s => `<li>${s.nazwa} <button onclick="otworzModalEdycjiZasobu('sale', '${s.id}', '${s.nazwa}')" style="padding:1px 3px; font-size:9px;">Edytuj</button> <button onclick="usunZasob('sale', '${s.id}')" style="color:red; padding:1px 3px; font-size:9px;">Usuń</button></li>`).join('');
+        let przedmiotyList = przedmioty.map(p => `<li>${p.nazwa} <button onclick="otworzModalEdycjiZasobu('przedmioty', '${p.id}', '${p.nazwa}')" style="padding:1px 3px; font-size:9px;">Edytuj</button> <button onclick="usunZasob('przedmioty', '${p.id}')" style="color:red; padding:1px 3px; font-size:9px;">Usuń</button></li>`).join('');
+
+        let dzwonkiRows = Object.keys(dzwonkiAktualne).sort((a,b)=>Number(a)-Number(b)).map(nr => {
+            const h = dzwonkiAktualne[nr];
+            return `<tr>
+                <td style="text-align:center;"><strong>${nr}</strong></td>
+                <td style="text-align:center;">${h.od} - ${h.do}</td>
+                <td style="text-align:center;">
+                    <button onclick="edytujDzwonekPrompt('${nr}', '${h.od}', '${h.do}')" style="padding:2px 5px; font-size:10px;">Edytuj</button>
+                    <button onclick="usunDzwonek('${nr}')" style="color:red; padding:2px 5px; font-size:10px;">Usuń</button>
+                </td>
+            </tr>`;
+        }).join('');
+
+        let planyZarzadzanie = plany.map(p => {
+            const o = oddzialy.find(x => x.id === p.oddzialId);
+            const nazwaKlasy = o ? o.nazwa : "Nieznana klasa";
+            return `<tr>
+                <td>Plan dla: <strong>${nazwaKlasy}</strong> ${edytowanyPlanId === p.id ? '<span style="color:green;">(Edytowany obecnie)</span>' : ''}</td>
+                <td style="text-align:center;">
+                    <button onclick="edytujPlan('${p.id}')">Edytuj</button>
+                    <button onclick="usunPlan('${p.id}')" style="color:red;">Usuń</button>
+                </td>
+            </tr>`;
+        }).join('');
+
+        let oddzialyOptions = '<option value="">-- wybierz oddział (klasę) --</option>' + oddzialy.map(o => `<option value="${o.id}" ${planEdycja && planEdycja.oddzialId === o.id ? 'selected' : ''}>${o.nazwa}</option>`).join('');
+        const dni = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek"];
+        const currentHeaderBg = getComputedStyle(document.documentElement).getPropertyValue('--bg-header').trim() || '#80c2ab';
+
+        const motywyOpcje = Object.keys(motywy).map(mKey => `<option value="${mKey}" ${config.theme === mKey ? 'selected' : ''}>${mKey.toUpperCase()}</option>`).join('');
+
+        const domyslnaDataObowiazywania = planEdycja && planEdycja.dataObowiazywania ? planEdycja.dataObowiazywania : '10.09.2026r.';
+
+        document.getElementById('app').innerHTML = `
+            <div style="margin: 15px 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom:10px;">
+                    <div>
+                        <button onclick="otworzModalGeneratoraPlanu()" style="background-color: #2b5876; color: #fff;">⚡ Generator Planu z wymuszaniem pozycji</button>
+                    </div>
+                    <button onclick="wyloguj()">Wyloguj</button>
+                </div>
+
+                <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="width:100%; margin-bottom:15px;">
+                    <tr><th colspan="2" style="background:${currentHeaderBg}; color:#fff; padding:6px;">Konfiguracja dzwonków (Rozkład godzin lekcyjnych)</th></tr>
+                    <tr>
+                        <td colspan="2" style="background:var(--bg-table); padding:6px;">
+                            Dodaj / Zmień godzinę dzwonków: 
+                            Nr: <input type="text" id="dzwonek-new-nr" placeholder="1" style="width:40px; display:inline-block;"> 
+                            Od: <input type="text" id="dzwonek-new-od" placeholder="8:00" style="width:70px; display:inline-block;"> 
+                            Do: <input type="text" id="dzwonek-new-do" placeholder="8:45" style="width:70px; display:inline-block;">
+                            <button onclick="dodajLubAktualizujDzwonek()" style="margin-left:5px;">Zapisz dzwonek</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding:0;">
+                            <table border="1" cellpadding="4" cellspacing="0" style="width:100%; border-collapse:collapse; background:#fff;">
+                                <tr><th>Nr godziny</th><th>Godziny trwania</th><th>Akcja</th></tr>
+                                ${dzwonkiRows || '<tr><td colspan="3" style="text-align:center;">Brak dzwonków</td></tr>'}
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="width:100%; margin-bottom:15px;">
+                    <tr><th colspan="2" style="background:${currentHeaderBg}; color:#fff; padding:6px;">Ustawienia wyglądu i konfiguracji wyświetlania</th></tr>
+                    <tr>
+                        <td width="25%"><strong>Motyw graficzny:</strong></td>
+                        <td>
+                            <select id="admin-theme-select" style="width: 250px; display:inline-block; margin-right: 10px;">
+                                ${motywyOpcje}
+                            </select>
+                            <button onclick="zapiszMotywAdmin()">Zmień motyw</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nagłówek strony:</strong></td>
+                        <td>
+                            <input type="text" id="admin-naglowek-input" value="${config.naglowek || 'VULCAN OPTIVUM PLAN'}" style="width: 250px; display: inline-block; margin-right: 10px;">
+                            <button onclick="zapiszNaglowekAdmin()">Zapisz nagłówek</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tryb spisu (Wybierz plan do wyświetlenia):</strong></td>
+                        <td>
+                            <select id="admin-tryb-spisu-select" style="width: 250px; display:inline-block; margin-right: 10px;">
+                                <option value="kafelkowy" ${config.trybWyswietlaniaSpisu === 'kafelkowy' ? 'selected' : ''}>Widok kafelkowy</option>
+                                <option value="tabelka" ${config.trybWyswietlaniaSpisu === 'tabelka' ? 'selected' : ''}>Widok w tabeli</option>
+                            </select>
+                            <button onclick="zapiszOpcjeWyswietlania()">Zapisz tryb spisu</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Widoczność przycisku Panel Admina:</strong></td>
+                        <td>
+                            <input type="checkbox" id="admin-btn-visibility-toggle" ${config.pokazPrzyciskAdmina !== false ? 'checked' : ''} style="width:auto; margin-right: 10px;">
+                            <button onclick="zapiszWidocznoscPrzyciskuAdmina()">Zapisz ustawienie</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Format nauczycieli w spisie:</strong></td>
+                        <td>
+                            <select id="admin-format-nauczyciela-spis" style="width: 320px; display:inline-block; margin-right: 10px;">
+                                <option value="pelny" ${config.formatNauczycielaSpis === 'pelny' ? 'selected' : ''}>Jan Nowak</option>
+                                <option value="imie_nazwisko_skrot" ${config.formatNauczycielaSpis === 'imie_nazwisko_skrot' ? 'selected' : ''}>J. Nowak (JN)</option>
+                                <option value="nazwisko_imie" ${config.formatNauczycielaSpis === 'nazwisko_imie' ? 'selected' : ''}>Nowak Jan (JN)</option>
+                                <option value="inicjaly" ${config.formatNauczycielaSpis === 'inicjaly' ? 'selected' : ''}>JN</option>
+                                <option value="tylko_inicjaly" ${config.formatNauczycielaSpis === 'tylko_inicjaly' ? 'selected' : ''}>J. Nowak</option>
+                                <option value="nazwisko" ${config.formatNauczycielaSpis === 'nazwisko' ? 'selected' : ''}>Nowak</option>
+                            </select>
+                            <button onclick="zapiszOpcjeWyswietlania()">Zapisz format</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Domyślny format nauczycieli na planie:</strong></td>
+                        <td>
+                            <select id="admin-format-nauczyciela" style="width: 320px; display:inline-block; margin-right: 10px;">
+                                <option value="pelny" ${config.formatNauczyciela === 'pelny' ? 'selected' : ''}>Jan Nowak</option>
+                                <option value="imie_nazwisko_skrot" ${config.formatNauczyciela === 'imie_nazwisko_skrot' ? 'selected' : ''}>J. Nowak (JN)</option>
+                                <option value="nazwisko_imie" ${config.formatNauczyciela === 'nazwisko_imie' ? 'selected' : ''}>Nowak Jan (JN)</option>
+                                <option value="inicjaly" ${config.formatNauczyciela === 'inicjaly' ? 'selected' : ''}>JN</option>
+                                <option value="tylko_inicjaly" ${config.formatNauczyciela === 'tylko_inicjaly' ? 'selected' : ''}>J. Nowak</option>
+                                <option value="nazwisko" ${config.formatNauczyciela === 'nazwisko' ? 'selected' : ''}>Nowak</option>
+                            </select>
+                            <button onclick="zapiszOpcjeWyswietlania()">Zapisz format</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Format sal na planie:</strong></td>
+                        <td>
+                            <select id="admin-format-sali" style="width: 320px; display:inline-block; margin-right: 10px;">
+                                <option value="pelny" ${config.formatSali === 'pelny' ? 'selected' : ''}>Pełna nazwa</option>
+                                <option value="skrot" ${config.formatSali === 'skrot' ? 'selected' : ''}>Bez słowa "Sala"</option>
+                            </select>
+                            <button onclick="zapiszOpcjeWyswietlania()">Zapisz format</button>
+                        </td>
+                    </tr>
+                </table>
+
+                <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="width:100%; margin-bottom:15px;">
+                    <tr><th colspan="4" style="background:${currentHeaderBg}; color:#fff; padding:6px;">Zarządzanie bazą zasobów</th></tr>
+                    <tr>
+                        <td width="25%" style="vertical-align:top;">
+                            <strong>Oddziały (Klasy)</strong><br>
+                            <button onclick="otworzModalDodawania('oddzialy', 'Dodaj oddział (klasę)', 'np. 5Tb')" style="margin-top:5px; width:100%;">+ Dodaj klasę</button>
+                            <ul style="padding-left:15px; font-size:11px; margin-top:5px; line-height: 1.6;">${oddzialyList || 'Brak'}</ul>
+                        </td>
+                        <td width="25%" style="vertical-align:top;">
+                            <strong>Nauczyciele</strong><br>
+                            <button onclick="otworzModalNauczyciela()" style="margin-top:5px; width:100%;">+ Dodaj nauczyciela</button>
+                            <ul style="padding-left:15px; font-size:11px; margin-top:5px; line-height: 1.6;">${nauczycieleList || 'Brak'}</ul>
+                        </td>
+                        <td width="25%" style="vertical-align:top;">
+                            <strong>Sale</strong><br>
+                            <button onclick="otworzModalDodawania('sale', 'Dodaj salę', 'np. Sala 120')" style="margin-top:5px; width:100%;">+ Dodaj salę</button>
+                            <ul style="padding-left:15px; font-size:11px; margin-top:5px; line-height: 1.6;">${saleList || 'Brak'}</ul>
+                        </td>
+                        <td width="25%" style="vertical-align:top;">
+                            <strong>Przedmioty</strong><br>
+                            <button onclick="otworzModalDodawania('przedmioty', 'Dodaj przedmiot', 'np. Matematyka')" style="margin-top:5px; width:100%;">+ Dodaj przedmiot</button>
+                            <ul style="padding-left:15px; font-size:11px; margin-top:5px; line-height: 1.6;">${przedmiotyList || 'Brak'}</ul>
+                        </td>
+                    </tr>
+                </table>
+
+                <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="width:100%; margin-bottom:15px;">
+                    <tr><th colspan="2" style="background:${currentHeaderBg}; color:#fff; padding:6px;">${edytowanyPlanId ? 'Edycja Planu Lekcji (Manualna)' : 'Tworzenie Nowego Planu Lekcji (Manualne)'}</th></tr>
+                    <tr>
+                        <td width="20%"><strong>Wybierz Oddział:</strong></td>
+                        <td><select id="admin-oddzial-id" style="width:300px;">${oddzialyOptions}</select></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data obowiązywania od:</strong></td>
+                        <td><input type="text" id="admin-data-obowiazywania" value="${domyslnaDataObowiazywania}" style="width: 300px;"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="background:var(--bg-table); padding:6px;">
+                            <strong>Dodatkowa godzina lekcyjna:</strong> 
+                            Nr: <input type="text" id="input-new-nr" placeholder="1" style="width:40px; display:inline-block;"> 
+                            Od: <input type="text" id="input-new-od" placeholder="8:00" style="width:70px; display:inline-block;"> 
+                            Do: <input type="text" id="input-new-do" placeholder="8:45" style="width:70px; display:inline-block;">
+                            <button onclick="dodajWierszGodziny()" style="margin-left:5px;">+ Dodaj godzinę</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding:0;">
+                            <table class="tabela editor-table" border="0" cellpadding="4" cellspacing="0" style="width:100%; border:none; margin-bottom:0;">
+                                <thead>
+                                    <tr style="background:${currentHeaderBg}; color:#fff;"><th>Nr</th><th>Godzina</th>${dni.map(d => `<th>${d}</th>`).join('')}<th>Akcja</th></tr>
+                                </thead>
+                                <tbody id="edytor-tbody"></tbody>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align:center; padding: 10px;">
+                            <button id="zapisz-plan-btn" style="width:250px;">${edytowanyPlanId ? 'Zapisz zmiany w planie' : 'Utwórz nowy plan'}</button>
+                            ${edytowanyPlanId ? '<button onclick="anulujEdycje()" style="margin-left:10px;">Anuluj edycję</button>' : ''}
+                            <div id="admin-komunikat"></div>
+                            <div id="konflikty-komunikat" style="color: #b00000; font-weight: bold; margin-top: 5px; background: #ffe6e6; padding: 5px; border: 1px solid #ff9999;"></div>
+                        </td>
+                    </tr>
+                </table>
+
+                <table class="tabela" border="0" cellpadding="4" cellspacing="0" style="width:100%;">
+                    <tr><th colspan="2" style="background:${currentHeaderBg}; color:#fff; padding:6px;">Istniejące plany w bazie</th></tr>
+                    ${planyZarzadzanie || '<tr><td colspan="2" style="text-align:center;">Brak wpisów</td></tr>'}
+                </table>
+            </div>
+        `;
+
+        // Inicjalizacja wierszy edytora planu
+        const tbody = document.getElementById('edytor-tbody');
+        let godzinyDoEdycji = dzwonkiAktualne;
+        let siatkaEdycji = {};
+
+        if (edytowanyPlanId) {
+            const planDoEdycji = plany.find(p => p.id === edytowanyPlanId);
+            if (planDoEdycji) {
+                if (planDoEdycji.godziny) godzinyDoEdycji = planDoEdycji.godziny;
+                if (planDoEdycji.siatka) siatkaEdycji = planDoEdycji.siatka;
+            }
+        }
+
+        const numeryWierszy = Object.keys(godzinyDoEdycji).sort((a,b) => Number(a)-Number(b));
+        numeryWierszy.forEach(nr => {
+            const h = godzinyDoEdycji[nr] || { od: "8:00", do: "8:45" };
+            const tr = document.createElement('tr');
+            tr.setAttribute('data-nr', nr);
+            tr.setAttribute('data-od', h.od);
+            tr.setAttribute('data-do', h.do);
+
+            let rowHTML = `
+                <td class="nr" style="text-align:center;">${nr}</td>
+                <td class="g" style="text-align:center; white-space:nowrap;">${h.od} - ${h.do} <button onclick="edytujGodzineWiersza(this, '${nr}')" style="font-size:9px; padding:1px 3px; margin-left:5px;">Edytuj</button></td>
+            `;
+
+            dni.forEach(dzien => {
+                let lekcjeDnia = siatkaEdycji[dzien]?.[nr] || [];
+                if (!Array.isArray(lekcjeDnia)) lekcjeDnia = [lekcjeDnia];
+                if (lekcjeDnia.length === 0) lekcjeDnia = [{ grupa: "", przedmiot: "", nauczyciel: "", sala: "" }];
+
+                let grupyHTML = lekcjeDnia.map((l, lIdx) => `
+                    <div class="grupa-item" style="margin-bottom:4px; ${lIdx > 0 ? 'border-top:1px solid #ccc; padding-top:4px;' : ''}">
+                        Gr: <input type="text" data-pole="grupa" value="${l.grupa || ''}" style="width:35px; display:inline-block;" placeholder="np. 1"><br>
+                        Przedmiot: <select data-pole="przedmiot" style="width:110px; display:inline-block;">
+                            <option value="">-- wybierz --</option>
+                            ${przedmioty.map(pr => `<option value="${pr.nazwa}" ${l.przedmiot === pr.nazwa ? 'selected' : ''}>${pr.nazwa}</option>`).join('')}
+                        </select><br>
+                        Nauczyciel: <select data-pole="nauczyciel" style="width:110px; display:inline-block;">
+                            <option value="">-- wybierz --</option>
+                            ${nauczyciele.map(n => `<option value="${n.nazwa}" ${l.nauczyciel === n.nazwa ? 'selected' : ''}>${formatNauczyciel(n.nazwa, 'pelny')}</option>`).join('')}
+                        </select><br>
+                        Sala: <select data-pole="sala" style="width:110px; display:inline-block;">
+                            <option value="">-- wybierz --</option>
+                            ${sale.map(s => `<option value="${s.nazwa}" ${l.sala === s.nazwa ? 'selected' : ''}>${formatSala(s.nazwa)}</option>`).join('')}
+                        </select>
+                        ${lIdx > 0 ? '<button onclick="this.closest(\'.grupa-item\').remove()" style="color:red; font-size:9px; padding:1px 3px; margin-top:2px;">Usuń grupę</button>' : ''}
+                    </div>
+                `).join('');
+
+                rowHTML += `<td class="l" style="vertical-align:top;">
+                    <div class="grupy-kontener">${grupyHTML}</div>
+                    <button onclick="dodajGrupeDoKomorki(this)" style="font-size:9px; padding:2px 4px; margin-top:4px;">+ Grupa</button>
+                </td>`;
+            });
+
+            rowHTML += `<td style="text-align:center;"><button onclick="usunWierszGodziny(this)" style="color:red; padding:2px 5px;">Usuń</button></td>`;
+            tr.innerHTML = rowHTML;
+            tbody.appendChild(tr);
+        });
+
+        // Obsługa zapisu planu manualnego
+        document.getElementById('zapisz-plan-btn').onclick = async function() {
+            const btn = this;
+            const oddzialId = document.getElementById('admin-oddzial-id').value;
+            const dataObowiazywania = document.getElementById('admin-data-obowiazywania').value.trim() || '10.09.2026r.';
+            const now = new Date();
+            const dataWygenerowania = `${now.getDate()}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()}`;
+            const komunikat = document.getElementById('admin-komunikat');
+            const konfliktyEl = document.getElementById('konflikty-komunikat');
+            konfliktyEl.innerText = "";
+
+            if (!oddzialId) {
+                komunikat.className = "error";
+                komunikat.innerText = "Wybierz oddział (klasę) dla planu!";
+                return;
+            }
+
+            let godziny = {};
+            let siatka = {};
+            dni.forEach(d => siatka[d] = {});
+
+            const wierszeTabeli = tbody.querySelectorAll('tr');
+            wierszeTabeli.forEach(tr => {
+                const nr = tr.getAttribute('data-nr');
+                const od = tr.getAttribute('data-od');
+                const doH = tr.getAttribute('data-do');
+                godziny[nr] = { od, do: doH };
+
+                dni.forEach((dzien, dIdx) => {
+                    const td = tr.querySelectorAll('td.l')[dIdx];
+                    if (!td) return;
+                    const grupaItems = td.querySelectorAll('.grupa-item');
+                    let lekcjeWKomorce = [];
+
+                    grupaItems.forEach(gItem => {
+                        const grupa = gItem.querySelector('input[data-pole="grupa"]').value.trim();
+                        const przedmiot = gItem.querySelector('select[data-pole="przedmiot"]').value;
+                        const nauczyciel = gItem.querySelector('select[data-pole="nauczyciel"]').value;
+                        const sala = gItem.querySelector('select[data-pole="sala"]').value;
+
+                        if (przedmiot || nauczyciel || sala) {
+                            lekcjeWKomorce.push({ grupa, przedmiot, nauczyciel, sala });
+                        }
+                    });
+
+                    if (lekcjeWKomorce.length > 0) {
+                        if (!siatka[dzien]) siatka[dzien] = {};
+                        siatka[dzien][nr] = lekcjeWKomorce.length === 1 ? lekcjeWKomorce[0] : lekcjeWKomorce;
+                    }
+                });
+            });
+
+            btn.disabled = true;
+            komunikat.className = "";
+            komunikat.innerText = "Zapisywanie planu...";
+
+            try {
+                const planyWszystkie = await pobierzKolekcje("plany_lekcji");
+                let konflikty = [];
+
+                planyWszystkie.forEach(p => {
+                    if (edytowanyPlanId && p.id === edytowanyPlanId) return;
+                    if (p.oddzialId === oddzialId) return;
+                    const inneOddz = oddzialy.find(o => o.id === p.oddzialId);
+                    const nazwaInnejKlasy = inneOddz ? inneOddz.nazwa : "Inna klasa";
+
+                    dni.forEach(dzien => {
+                        if (p.siatka && p.siatka[dzien] && siatka[dzien]) {
+                            Object.keys(siatka[dzien]).forEach(nr => {
+                                if (p.siatka[dzien][nr]) {
+                                    const mojeLekcje = Array.isArray(siatka[dzien][nr]) ? siatka[dzien][nr] : [siatka[dzien][nr]];
+                                    const inneLekcje = Array.isArray(p.siatka[dzien][nr]) ? p.siatka[dzien][nr] : [p.siatka[dzien][nr]];
+
+                                    mojeLekcje.forEach(ml => {
+                                        inneLekcje.forEach(il => {
+                                            if (ml.nauczyciel && ml.nauczyciel === il.nauczyciel) {
+                                                konflikty.push(`Nauczyciel ${ml.nauczyciel} jest już zajęty w ${dzien} na godzinie ${nr} (${nazwaInnejKlasy}).`);
+                                            }
+                                            if (ml.sala && ml.sala === il.sala) {
+                                                konflikty.push(`Sala ${ml.sala} jest już zajęta w ${dzien} na godzinie ${nr} (${nazwaInnejKlasy}).`);
+                                            }
+                                        });
+                                    });
+                                }
+                            });
+                        }
+                    });
+                });
+
+                if (konflikty.length > 0) {
+                    konfliktyEl.innerHTML = "Wykryto konflikty w planie:<br>" + konflikty.join("<br>");
+                }
+
+                if (edytowanyPlanId) {
+                    await updateDoc(doc(db, "plany_lekcji", edytowanyPlanId), { oddzialId, godziny, siatka, dataObowiazywania, dataWygenerowania });
+                } else {
+                    const q = query(collection(db, "plany_lekcji"), where("oddzialId", "==", oddzialId));
+                    const querySnapshot = await getDocs(q);
+                    if (!querySnapshot.empty) {
+                        const existingDocId = querySnapshot.docs[0].id;
+                        await updateDoc(doc(db, "plany_lekcji", existingDocId), { oddzialId, godziny, siatka, dataObowiazywania, dataWygenerowania });
+                    } else {
+                        await addDoc(collection(db, "plany_lekcji"), { oddzialId, godziny, siatka, dataObowiazywania, dataWygenerowania });
+                    }
+                }
+
+                komunikat.className = "success";
+                komunikat.innerText = "Plan zapisany pomyślnie!";
+                setTimeout(() => {
+                    renderAdminPanel();
+                }, 1500);
+            } catch(e) {
+                komunikat.className = "error";
+                komunikat.innerText = "Błąd zapisu: " + e.message;
+                btn.disabled = false;
+            }
+        };
+
+        tbody.addEventListener('change', async function(e) {
+            if (e.target && e.target.getAttribute('data-pole') === 'przedmiot') {
+                const wybranyPrzedmiot = e.target.value;
+                const grupaItem = e.target.closest('.grupa-item');
+                if (!grupaItem) return;
+                const nauczycielSelect = grupaItem.querySelector('select[data-pole="nauczyciel"]');
+                if (!nauczycielSelect) return;
+
+                if (!wybranyPrzedmiot) return;
+                const pasujacyNauczyciele = nauczyciele.filter(n => n.przedmioty && n.przedmioty.includes(wybranyPrzedmiot));
+                if (pasujacyNauczyciele.length === 1) {
+                    nauczycielSelect.value = pasujacyNauczyciele[0].nazwa;
+                }
+            }
+        });
+    };
+
+    window.zmienWidok('public');
+</script>
+
+</body>
+</html>
