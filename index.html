@@ -1848,10 +1848,21 @@ window.pokazPlanSal = async function(nazwaSali) {
     };
 
     window.zapiszOpcjeWyswietlania = async function() {
-        const trybSpisu = document.getElementById('admin-tryb-spisu-select').value;
-        const formatNauczycielaSpis = document.getElementById('admin-format-nauczyciela-spis').value;
-        const formatNauczyciela = document.getElementById('admin-format-nauczyciela').value;
-        const formatSali = document.getElementById('admin-format-sali').value;
+        const trybSpisuEl = document.getElementById('admin-tryb-spisu-select');
+        const formatNauczycielaSpisEl = document.getElementById('admin-format-nauczyciela-spis');
+        const formatNauczycielaEl = document.getElementById('admin-format-nauczyciela');
+        const formatSaliEl = document.getElementById('admin-format-sali');
+
+        if (!trybSpisuEl || !formatNauczycielaSpisEl || !formatNauczycielaEl || !formatSaliEl) {
+            alert("Błąd: Nie znaleziono pól konfiguracji wyświetlania!");
+            return;
+        }
+
+        const trybWyswietlaniaSpisu = trybSpisuEl.value;
+        const formatNauczycielaSpis = formatNauczycielaSpisEl.value;
+        const formatNauczyciela = formatNauczycielaEl.value;
+        const formatSali = formatSaliEl.value;
+
         try {
             await setDoc(doc(db, "ustawienia", "konfiguracja"), { 
                 trybWyswietlaniaSpisu, 
